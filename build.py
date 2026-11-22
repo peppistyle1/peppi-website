@@ -173,7 +173,27 @@ def icon(name):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
+# Shorter text on phones (the owner, 2026-11-21: people found the mobile
+# site wordy; the desktop site stays as it is). In pages, [[long||short]]
+# shows the long text on wide screens and the short one on phones; an
+# empty short drops the text on phones. Whole elements: class "m-hide".
+# The breakpoint is in site.css (.t-long / .t-short).
+SHORT = re.compile(r"\[\[(.+?)\|\|(.*?)\]\]", re.S)
+
+
+def long_only(text):
+    return SHORT.sub(lambda m: m.group(1), text)
+
+
+def shorten(text):
+    def both(m):
+        short = f'<span class="t-short">{m.group(2)}</span>' if m.group(2) else ""
+        return f'<span class="t-long">{m.group(1)}</span>{short}'
+    return SHORT.sub(both, text)
+
+
 def render(text):
+    text = shorten(text)
     text = re.sub(r"\{\{garment:(\w+)\}\}", lambda m: garment(m.group(1)), text)
     text = re.sub(r"\{\{garment-draw:(\w+)\}\}", lambda m: garment(m.group(1), "garment draw"), text)
     text = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m.group(1)), text)
@@ -219,7 +239,7 @@ def page_data(slug, body):
                  "publisher": {"@id": f"{SITE}/#org"}}]
     if slug == "faq":
         plain = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip()
-        pairs = re.findall(r"<summary>(.*?)</summary>\s*<div class=\"answer\">(.*?)</div>", body, re.S)
+        pairs = re.findall(r"<summary>(.*?)</summary>\s*<div class=\"answer\">(.*?)</div>", long_only(body), re.S)
         return [{"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in pairs]}]
     return []

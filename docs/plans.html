@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-tight-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=3e517e7933">
+  <link rel="stylesheet" href="assets/css/site.css?v=0b35f9c9e3">
   <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/site.js?v=312875a2c7" defer></script>
 </head>
@@ -54,7 +54,7 @@
         <div>
           <span class="eyebrow">Plans</span>
           <h1 style="margin-top:20px">Start free. <span class="script">Grow</span> into your style.</h1>
-          <p class="lede">Try Peppi without an account. When you want more, choose the plan that fits: pay monthly, or once a year for less per month.</p>
+          <p class="lede"><span class="t-long">Try Peppi without an account. When you want more, choose the plan that fits: pay monthly, or once a year for less per month.</span><span class="t-short">Try Peppi free, no account. Upgrade when you want more.</span></p>
         </div>
         <!-- Three swing tags fall onto a rail, then a needle sews a line rising under them (site.js, initTags). -->
         <svg class="plan-tags" viewBox="0 0 370 236" role="img" aria-labelledby="plan-tags-title">
@@ -103,7 +103,7 @@
             <button type="button" data-value="monthly" aria-pressed="true">Monthly</button>
             <button type="button" data-value="yearly" aria-pressed="false">Yearly</button>
           </div>
-          <p class="muted small" style="max-width:52ch">Pay every month, or once a year for less per month. Prices will be announced at launch.</p>
+          <p class="m-hide muted small" style="max-width:52ch">Pay every month, or once a year for less per month. Prices will be announced at launch.</p>
         </div>
 
         <div class="plans">
@@ -167,7 +167,7 @@
               <li><span>Outfit and try-on packs when you need more <span class="tick-note">7 more outfit requests (21 outfits), or 5 more virtual try-ons with 360° views for ages 18 and over</span></span></li>
               <li class="soon">Coming: upload a garment and try combinations</li>
             </ul>
-            <p class="plan-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg> <span>Under 18? Virtual try-on and the measurements made from your photos aren't open to you yet, to keep young people's photos safe. You still get 30 outfit requests a month and your Style DNA.</span></p>
+            <p class="plan-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg> <span><span class="t-long">Under 18? Virtual try-on and the measurements made from your photos aren't open to you yet, to keep young people's photos safe. You still get 30 outfit requests a month and your Style DNA.</span><span class="t-short">Under 18? You get the outfits and Style DNA; try-on opens at 18.</span></span></p>
             <a class="btn" href="/#get" style="--b:var(--gold);--t:var(--night)">Get Peppi</a>
           </article>
         </div>
@@ -209,18 +209,18 @@
           <h2>Clear rules, no surprises.</h2>
         </div>
         <dl class="rules reveal">
-          <div><dt>Your month starts on your day</dt><dd>Outfits and try-ons start over every month from the day your plan started, not on the 1st.</dd></div>
-          <div><dt>Monthly or yearly</dt><dd>A yearly plan is paid once for 12 months. Your outfits and try-ons still start over every month.</dd></div>
-          <div><dt>Automatic payment, your choice</dt><dd>On by default, so your plan renews. Turn it off and the plan simply ends after the month or year you paid for.</dd></div>
-          <div><dt>Upgrade at once</dt><dd>Moving from Signature to Couture starts straight away, with a fresh month.</dd></div>
-          <div><dt>Downgrade or cancel at the end of the period</dt><dd>You keep everything until then. Peppi shows what you'll lose before you confirm.</dd></div>
-          <div><dt>Outfit and try-on packs</dt><dd>Out of outfit requests? An outfit pack adds 7 more (21 outfits) to use within 7 days. Out of try-ons? A try-on pack adds 5 more, each with its 360° view (18+), to use within 30 days. Packs are used after your plan's own.</dd></div>
-          <div><dt>Free to try</dt><dd>Sign in free and your Discover outfit requests carry on, with 2 virtual try-ons. The free try-on photos are deleted 7 days after you add the first one, unless you choose a plan.</dd></div>
-          <div><dt>Virtual try-on is 18+</dt><dd>Try-on and measurements use full-body photos, so they're only for people aged 18 and over. Younger members get the outfits and Style DNA.</dd></div>
-          <div><dt>When a plan ends</dt><dd>Your try-on photos, measurements and try-ons are deleted when your plan ends. Moving from Couture to Signature keeps them.</dd></div>
-          <div><dt>Paid through the store</dt><dd>Purchases go through Google Play or the App Store, and you manage or cancel them there too.</dd></div>
+          <div><dt>Your month starts on your day</dt><dd><span class="t-long">Outfits and try-ons start over every month from the day your plan started, not on the 1st.</span><span class="t-short">Counts restart monthly, from your start day.</span></dd></div>
+          <div><dt>Monthly or yearly</dt><dd><span class="t-long">A yearly plan is paid once for 12 months. Your outfits and try-ons still start over every month.</span><span class="t-short">Yearly plans still restart counts monthly.</span></dd></div>
+          <div><dt>Automatic payment, your choice</dt><dd><span class="t-long">On by default, so your plan renews. Turn it off and the plan simply ends after the month or year you paid for.</span><span class="t-short">On by default; turn it off any time.</span></dd></div>
+          <div><dt>Upgrade at once</dt><dd><span class="t-long">Moving from Signature to Couture starts straight away, with a fresh month.</span><span class="t-short">Upgrades start at once.</span></dd></div>
+          <div><dt>Downgrade or cancel at the end of the period</dt><dd><span class="t-long">You keep everything until then. Peppi shows what you'll lose before you confirm.</span><span class="t-short">You keep everything until then.</span></dd></div>
+          <div><dt>Outfit and try-on packs</dt><dd><span class="t-long">Out of outfit requests? An outfit pack adds 7 more (21 outfits) to use within 7 days. Out of try-ons? A try-on pack adds 5 more, each with its 360° view (18+), to use within 30 days. Packs are used after your plan's own.</span><span class="t-short">Packs add 7 outfit requests or 5 try-ons.</span></dd></div>
+          <div><dt>Free to try</dt><dd><span class="t-long">Sign in free and your Discover outfit requests carry on, with 2 virtual try-ons. The free try-on photos are deleted 7 days after you add the first one, unless you choose a plan.</span><span class="t-short">Sign in free for 2 try-ons; your outfits carry on.</span></dd></div>
+          <div><dt>Virtual try-on is 18+</dt><dd><span class="t-long">Try-on and measurements use full-body photos, so they're only for people aged 18 and over. Younger members get the outfits and Style DNA.</span><span class="t-short">Try-on is for ages 18 and over.</span></dd></div>
+          <div><dt>When a plan ends</dt><dd><span class="t-long">Your try-on photos, measurements and try-ons are deleted when your plan ends. Moving from Couture to Signature keeps them.</span><span class="t-short">Try-on data is deleted when your plan ends.</span></dd></div>
+          <div><dt>Paid through the store</dt><dd><span class="t-long">Purchases go through Google Play or the App Store, and you manage or cancel them there too.</span><span class="t-short">Managed in Google Play or the App Store.</span></dd></div>
         </dl>
-        <p class="small muted reveal" style="margin-top:28px;max-width:70ch">Limits and features may change as Peppi grows. The app always shows the current ones before you buy. See the <a href="/terms#plans">terms of service</a> for the full rules.</p>
+        <p class="small muted reveal" style="margin-top:28px;max-width:70ch"><span class="t-long">Limits and features may change as Peppi grows. The app always shows the current ones before you buy. See the <a href="/terms#plans">terms of service</a> for the full rules.</span><span class="t-short">Limits may change; the app shows them before you buy.</span></p>
       </div>
     </section>
 

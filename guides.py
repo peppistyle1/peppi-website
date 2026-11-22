@@ -5,6 +5,7 @@ renders these like the pages in src/pages/.
 """
 import html
 import json
+import re
 from pathlib import Path
 
 LOOKS = ["Classic", "Bold", "Relaxed"]
@@ -24,6 +25,12 @@ def _credit(name, users):
     return f'Photo: {who} on <a href="https://unsplash.com">Unsplash</a>'
 
 
+def _first_sentence(text):
+    """The intro's first sentence, for phones (build.py's [[long||short]])."""
+    m = re.match(r"(.+?[.!?])\s", text)
+    return m.group(1) if m else text
+
+
 def guide_page(g, users):
     """(meta, body, structured data) for one guide."""
     looks = "\n".join(f'''          <li>
@@ -32,13 +39,15 @@ def guide_page(g, users):
               <figcaption>
                 <strong class="look-name">{name}</strong>
                 <span class="look-caption">{_e(look["caption"])}</span>
-                <span class="guide-why">{_e(look["why"])}</span>
+                <span class="guide-why m-hide">{_e(look["why"])}</span>
                 <span class="guide-credit">{_credit(look["credit"], users)}</span>
               </figcaption>
             </figure>
           </li>''' for i, (name, look) in enumerate(zip(LOOKS, g["looks"])))
-    tips = "\n".join(f"            <li>{_e(t)}</li>" for t in g["tips"])
-    avoid = "\n".join(f"            <li>{_e(t)}</li>" for t in g["avoid"])
+    # Phones show the first three tips and the first two things to avoid.
+    hide = ' class="m-hide"'
+    tips = "\n".join(f"            <li{hide if i >= 3 else ''}>{_e(t)}</li>" for i, t in enumerate(g["tips"]))
+    avoid = "\n".join(f"            <li{hide if i >= 2 else ''}>{_e(t)}</li>" for i, t in enumerate(g["avoid"]))
     faq = "\n".join(f'''            <details>
               <summary>{_e(f["q"])}</summary>
               <div class="answer"><p>{_e(f["a"])}</p></div>
@@ -48,7 +57,7 @@ def guide_page(g, users):
       <div class="wrap">
         <nav class="crumbs small" aria-label="Breadcrumb"><a href="outfit-ideas.html">Outfit ideas</a> <span aria-hidden="true">/</span> {_e(g["occasion"])}</nav>
         <h1 style="margin-top:20px">{_e(g["h1"])}</h1>
-        <p class="lede">{_e(g["intro"])}</p>
+        <p class="lede">[[{_e(g["intro"])}||{_e(_first_sentence(g["intro"]))}]]</p>
       </div>
     </section>
 
@@ -95,7 +104,7 @@ def guide_page(g, users):
         <div>
           <h2>Your three outfits, for <span class="script">your</span> day.</h2>
           <p class="lede">Tell Peppi where you're going, when, and how dressed up you want to be. It checks the weather there and gives you three complete outfits, each with an example photo.</p>
-          <p class="guide-more">Save the looks you love and Peppi learns your taste with its <a href="style-dna.html">Style DNA</a>. With <a href="try-on.html">virtual try-on</a>, see a look on you before you get dressed. Compare the <a href="plans.html">plans</a>, or read the <a href="faq.html">FAQ</a>.</p>
+          <p class="guide-more m-hide">Save the looks you love and Peppi learns your taste with its <a href="style-dna.html">Style DNA</a>. With <a href="try-on.html">virtual try-on</a>, see a look on you before you get dressed. Compare the <a href="plans.html">plans</a>, or read the <a href="faq.html">FAQ</a>.</p>
         </div>
         <div class="btns"><a class="btn" href="index.html#get">Get the app</a><a class="btn btn--ghost" href="outfit-ideas.html">More outfit ideas</a></div>
       </div>
@@ -126,7 +135,7 @@ def hub_page(guides):
       <div class="wrap">
         <span class="eyebrow">Outfit ideas</span>
         <h1 style="margin-top:20px">What to wear, for <span class="script">every</span> occasion.</h1>
-        <p class="lede">{len(guides)} popular occasions (Peppi covers 40 in the app), three complete outfits each: a classic choice, a bold one and a relaxed one, with example photos, tips for the dress code and the weather, and what to avoid.</p>
+        <p class="lede">[[{len(guides)} popular occasions (Peppi covers 40 in the app), three complete outfits each: a classic choice, a bold one and a relaxed one, with example photos, tips for the dress code and the weather, and what to avoid.||Three outfits each for {len(guides)} popular occasions.]]</p>
       </div>
     </section>
 

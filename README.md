@@ -40,6 +40,14 @@ garment drawings from the app (`tshirt`, `dress`, `trousers`, `heel`, `handbag`,
 A page with `"credits": true` in its JSON comment gets the photo credits in its
 footer; see `build.py`. The home page follows the canvas's look B section by section.
 
+**Shorter text on phones** (the owner, 2026-11-21; the desktop site stays as it is):
+`[[long||short]]` shows the long text on wide screens and the short one at 760px and
+narrower (`.t-long` / `.t-short` in `site.css`; an empty short drops the text on
+phones), and class `m-hide` hides a whole element on phones. The FAQ's structured
+data reads the long text only. Guides do it in `guides.py`: the intro's first
+sentence, three tips, two things to avoid, no "why it works" lines. The legal pages
+(privacy, terms, delete account) keep their full text everywhere.
+
 ## Search engines
 
 Each page has a title (up to 60 characters) and a description (up to 155) worded
