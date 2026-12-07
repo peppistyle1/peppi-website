@@ -721,6 +721,10 @@
     $(".film-app-temp", film).textContent = cfg.temp;
     app.classList.toggle("film-app--left", cfg.app === "left");
     const M = window.Motion;
+    // Every animation of a run is kept, so a replay can stop the last run's
+    // before starting again from the first photo.
+    let anims = [];
+    const go = (el, kf, opt) => { const c = M.animate(el, kf, opt); anims.push(c); return c; };
     const rest = () => {
       frames.forEach((f, i) => { f.style.opacity = i === frames.length - 1 ? "1" : "0"; f.style.transform = ""; });
       bars.forEach((b) => { b.style.transform = "scaleX(1)"; });
@@ -733,44 +737,53 @@
     const wait = (ms) => new Promise((done) => setTimeout(done, ms));
     let run = 0;
     async function say(text) {
-      await M.animate(sub, { opacity: [1, 0] }, { duration: 0.25 });
+      const id = run;
+      await go(sub, { opacity: [1, 0] }, { duration: 0.25 });
+      if (id !== run) return;   // a replay started meanwhile
       sub.textContent = text || "";
-      if (text) M.animate(sub, { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: "easeOut" });
+      if (text) go(sub, { opacity: [0, 1], y: [10, 0] }, { duration: 0.6, ease: "easeOut" });
     }
     async function play() {
       const id = ++run;
       const live = () => id === run;
+      // A replay starts clean: the last run's animations stop, and the button
+      // hides until this run ends (a tap mid-film restarted it under the old one).
+      anims.forEach((c) => { try { c.stop(); } catch (e) { /* done already */ } });
+      anims = [];
+      replay.hidden = true;
+      replay.blur();
       frames.forEach((f) => { f.style.opacity = "0"; f.style.transform = ""; });
       bars.forEach((b) => { b.style.transform = "scaleX(0)"; });
       sub.textContent = ""; app.style.opacity = "0"; app.style.transform = "";
       figs.forEach((f) => { f.style.opacity = "0"; }); heart.style.opacity = "0";
       // The headline is there from the first second (the owner's choice,
       // 2026-12-07): it rises once, as the film starts, and stays on replays.
+      if (id > 1) words.forEach((w) => { w.style.transform = "none"; });   // in place, even if stopped mid-rise
       if (id === 1) {
         head.style.opacity = "1";
-        words.forEach((w, k) => M.animate(w, { y: ["110%", "0%"] }, { type: "spring", stiffness: 160, damping: 18, delay: 0.1 + k * 0.08 }));
+        words.forEach((w, k) => go(w, { y: ["110%", "0%"] }, { type: "spring", stiffness: 160, damping: 18, delay: 0.1 + k * 0.08 }));
       }
       for (let i = 0; i < frames.length; i++) {
         if (!live()) return;
         const f = frames[i];
         time.textContent = cfg.times[i];
-        M.animate(time, { opacity: [0.3, 1] }, { duration: 0.5 });
-        M.animate(f, { opacity: [0, 1] }, { duration: i ? 1.1 : 0.8, ease: "easeInOut" });
-        if (i) M.animate(frames[i - 1], { opacity: [1, 0] }, { duration: 1.1, ease: "easeInOut" });
+        go(time, { opacity: [0.3, 1] }, { duration: 0.5 });
+        go(f, { opacity: [0, 1] }, { duration: i ? 1.1 : 0.8, ease: "easeInOut" });
+        if (i) go(frames[i - 1], { opacity: [1, 0] }, { duration: 1.1, ease: "easeInOut" });
         scales[i] = place(i);
-        M.animate(f, { scale: scales[i] }, { duration: DUR[i] + 1.4, ease: "linear" });
-        M.animate(bars[i], { scaleX: [0, 1] }, { duration: DUR[i], ease: "linear" });
+        go(f, { scale: scales[i] }, { duration: DUR[i] + 1.4, ease: "linear" });
+        go(bars[i], { scaleX: [0, 1] }, { duration: DUR[i], ease: "linear" });
         say(cfg.subs[i]);
         if (i === 2) {
           await wait(900); if (!live()) return;
           // x back to 0 too: the card slid 40px aside as it left, and on a replay it
           // came back there, cut off by the film's edge on phones.
-          M.animate(app, { opacity: [0, 1], x: [0, 0], y: [30, 0], scale: [0.92, 1] }, { type: "spring", stiffness: 160, damping: 18 });
-          figs.forEach((fig, k) => M.animate(fig, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: 0.3 + k * 0.15 }));
+          go(app, { opacity: [0, 1], x: [0, 0], y: [30, 0], scale: [0.92, 1] }, { type: "spring", stiffness: 160, damping: 18 });
+          figs.forEach((fig, k) => go(fig, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: 0.3 + k * 0.15 }));
           await wait(1400); if (!live()) return;
-          M.animate(heart, { opacity: [0, 1], scale: [0.3, 1.4, 1] }, { duration: 0.5 });
+          go(heart, { opacity: [0, 1], scale: [0.3, 1.4, 1] }, { duration: 0.5 });
           await wait(DUR[i] * 1000 - 2300); if (!live()) return;
-          M.animate(app, { opacity: 0, x: cfg.app === "left" ? -40 : 40 }, { duration: 0.6, delay: 0.2 });
+          go(app, { opacity: 0, x: cfg.app === "left" ? -40 : 40 }, { duration: 0.6, delay: 0.2 });
         } else {
           await wait(DUR[i] * 1000);
         }
