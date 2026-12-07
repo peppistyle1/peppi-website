@@ -92,7 +92,8 @@
     }
     function showCard() {
       const share = saves < 3 ? 0 : Math.min(1, (saves - 2) / (READY - 2));
-      fills.forEach((f, k) => { f.style.width = `${targets[k] * share}%`; });
+      // Each bar keeps its full width and grows by scaleX (transform only).
+      fills.forEach((f) => { f.style.transform = `scaleX(${share})`; });
       nums.forEach((n, k) => { n.textContent = `${Math.round(targets[k] * share)}%`; });
       if (count) {
         count.textContent = saves === 0 ? "Save the looks you love"
@@ -500,8 +501,8 @@
       });
       if (mirror) side.setAttribute("transform", "translate(60 0) scale(-1 1)");
       else side.removeAttribute("transform");
-      marker.style.left = `calc(${left}% - 6px)`;
-      marker.style.bottom = `${bottom}%`;
+      marker.style.setProperty("--x", left);
+      marker.style.setProperty("--y", bottom);
       caption.textContent = {
         Front: "Front: your try-on",
         Left: "Left side, drawn by Peppi's AI",
@@ -762,7 +763,9 @@
         say(cfg.subs[i]);
         if (i === 2) {
           await wait(900); if (!live()) return;
-          M.animate(app, { opacity: [0, 1], y: [30, 0], scale: [0.92, 1] }, { type: "spring", stiffness: 160, damping: 18 });
+          // x back to 0 too: the card slid 40px aside as it left, and on a replay it
+          // came back there, cut off by the film's edge on phones.
+          M.animate(app, { opacity: [0, 1], x: [0, 0], y: [30, 0], scale: [0.92, 1] }, { type: "spring", stiffness: 160, damping: 18 });
           figs.forEach((fig, k) => M.animate(fig, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: 0.3 + k * 0.15 }));
           await wait(1400); if (!live()) return;
           M.animate(heart, { opacity: [0, 1], scale: [0.3, 1.4, 1] }, { duration: 0.5 });
