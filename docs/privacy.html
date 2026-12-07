@@ -80,7 +80,7 @@
         </nav>
 
         <article class="prose">
-          <p class="updated">Last updated: November 15, 2026</p>
+          <p class="updated">Last updated: December 6, 2026</p>
 
           <h2 id="summary">In short</h2>
           <ul>
@@ -110,6 +110,9 @@
           <h3>Virtual try-on (18 and over)</h3>
           <p>Virtual try-on is only for people aged 18 and over. It uses photos of a person's face and body, so we don't accept photos of anyone younger: the app checks the age in your profile, asks you to confirm you're 18 or older before any upload, and refuses a photo if the person in it could be under 18. Users under 18 can use the rest of Peppi, including their plan's outfits and Style DNA.</p>
           <p>Only after you agree, we receive the full-body photos you add (up to 2), a version with the background removed, your body measurements and any height you enter, and the try-on pictures and 360° views we create. We record that you agreed and when. Your photos and try-ons are stored privately and only shown to you. They show your face and body, so we treat them with particular care and use them only to provide try-on.</p>
+          <h3>My wardrobe (Signature and Couture)</h3>
+          <p>If you use My wardrobe, we receive the photos you take of your garments, one garment each (photos showing a person are refused). We keep each photo, a smaller copy, a clean studio picture of the garment that we create, and its details: category, name, colors, pattern, fabric, formality, seasons, styles and a short description, which you can edit. The garments' details are used to plan your outfits from your own clothes. Your wardrobe is stored privately and shown only to you.</p>
+          <p>Each outfit from your wardrobe is shown worn. If you use virtual try-on, it's a try-on of you, with the rules above. If not, it's shown on one of Peppi's models: people made with AI, not real people, who wear your garments' pictures. Pictures of a model in your clothes are stored privately, shown only to you and never added to any library. Saving such a look keeps a copy of its picture with the look.</p>
           <h3>Your plan and purchases</h3>
           <p>Your plan, its dates, whether automatic payment is on, and any outfit or try-on packs. Payments are handled by Google Play or the App Store. We receive confirmation of what you bought through our payment provider, RevenueCat, but never your card details.</p>
           <h3>Usage and your phone</h3>
@@ -132,6 +135,7 @@
           <ul>
             <li><strong>Outfits, photos and Style DNA:</strong> Anthropic's Claude models plan your outfits, choose and describe the photos, check the age of the people in them, score your saved looks and write your Style DNA summary. They receive your outfit request and profile (or your saved looks), not your name or email.</li>
             <li><strong>Try-on photo checks:</strong> Claude checks each try-on photo (one person, full body, clothed, adult, sharp and well lit) before it's kept.</li>
+            <li><strong>My wardrobe:</strong> Claude checks and describes each garment photo. Google's Gemini models make its studio picture and compare it with your photo, and dress you, or one of Peppi's models, in your garments' pictures.</li>
             <li><strong>Try-on and measurements:</strong> Google's Gemini models remove the background, estimate your measurements and create each try-on and 360° view from your photos.</li>
             <li><strong>Outfit photos made with AI:</strong> for Alternative &amp; Expressive occasions, Google's Gemini models can draw an outfit photo from the outfit's description and the age and gender in your request, never from a photo of you. Photos that pass our checks may be kept, with no link to you, in Peppi's library and shown to other users.</li>
           </ul>
@@ -143,9 +147,9 @@
             <table>
               <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
               <tbody>
-                <tr><td>Google Firebase and Google Cloud</td><td>Sign-in, database, file storage and our servers</td><td>Account, profile data in requests, saved looks, Style DNA, try-on photos and results, plan, logs</td></tr>
-                <tr><td>Anthropic</td><td>AI for outfits, photos, Style DNA and photo checks</td><td>Outfit requests and profile, saved looks, try-on photos for checking</td></tr>
-                <tr><td>Google (Gemini API)</td><td>AI for virtual try-on, measurements and outfit photos made with AI</td><td>Try-on photos, height, saved look photos; outfit descriptions with an age and gender</td></tr>
+                <tr><td>Google Firebase and Google Cloud</td><td>Sign-in, database, file storage and our servers</td><td>Account, profile data in requests, saved looks, Style DNA, try-on photos and results, wardrobe garments, plan, logs</td></tr>
+                <tr><td>Anthropic</td><td>AI for outfits, photos, Style DNA and photo checks</td><td>Outfit requests and profile, saved looks, try-on photos for checking, garment photos and details</td></tr>
+                <tr><td>Google (Gemini API)</td><td>AI for virtual try-on, measurements, garment pictures and outfit photos made with AI</td><td>Try-on photos, height, saved look photos, garment photos; outfit descriptions with an age and gender</td></tr>
                 <tr><td>Unsplash</td><td>The outfit and style photos</td><td>When your phone shows a photo, Unsplash receives your IP address and device information</td></tr>
                 <tr><td>OpenWeatherMap</td><td>Weather and city name</td><td>A position rounded to about 1 km, or the city you type, sent by our servers without anything that identifies you</td></tr>
                 <tr><td>RevenueCat</td><td>Managing purchases across stores</td><td>An account ID and your purchases</td></tr>
@@ -177,6 +181,8 @@
                 <tr><td>Try-on photos and measurements</td><td>Until you replace or delete them, your plan ends, or you delete your account; after 60 days without a try-on; for the free try-ons without a plan, 7 days after the first photo</td></tr>
                 <tr><td>Try-ons you don't keep</td><td>Up to 24 hours</td></tr>
                 <tr><td>Try-ons you keep, with their 360° views</td><td>14 days</td></tr>
+                <tr><td>Your wardrobe's garments</td><td>Until you delete them or your account; when your plan ends, hidden and kept 90 days in case you choose a plan again, then deleted</td></tr>
+                <tr><td>The picture saved with a look from your wardrobe</td><td>43 days, like the look; deleted sooner if you remove the look, your plan ends or you delete your account</td></tr>
                 <tr><td>Your account and everything in it</td><td>Until you delete it, or 6 months without use unless a plan is still being paid</td></tr>
                 <tr><td>The one-way phone code</td><td>180 days after your phone was last seen</td></tr>
                 <tr><td>Server logs</td><td>30 days</td></tr>
