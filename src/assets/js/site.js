@@ -569,8 +569,8 @@
   // only, in turn; without storage it's a random one). Each photo zooms out slowly around the
   // people while the story bars fill, the clock moves on and a subtitle says
   // the moment; in the third, Peppi's three outfits appear beside them, with a
-  // heart on Classic, the one they wear in the last. Then "What to wear,
-  // decided." rises over it and the film rests there (Replay plays it again).
+  // heart on Classic, the one they wear in the last. Then "Nothing to wear?
+  // Not anymore." rises over it and the film rests there (Replay plays it again).
   // Motion (motion.js, on the home page) does the movement; without it, or
   // with reduced motion, the film shows its last photo and the headline.
   const FILMS = {
@@ -766,8 +766,10 @@
         }
       }
       if (!live()) return;
+      // The last subtitle makes way for the headline, which sits where it was.
+      say("");
       head.style.opacity = "1";
-      M.animate(eyebrow, { opacity: [0, 1], y: [8, 0] }, { duration: 0.6 });
+      if (eyebrow) M.animate(eyebrow, { opacity: [0, 1], y: [8, 0] }, { duration: 0.6 });
       words.forEach((w, k) => M.animate(w, { y: ["110%", "0%"] }, { type: "spring", stiffness: 160, damping: 18, delay: 0.2 + k * 0.12 }));
       if (kicker) M.animate(kicker, { opacity: [0, 1], y: [8, 0] }, { duration: 0.6, delay: 0.4 + words.length * 0.12 });
       replay.hidden = false;

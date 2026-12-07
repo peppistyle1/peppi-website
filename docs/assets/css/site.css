@@ -1054,7 +1054,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
    visit) in four photos made with AI, each drifting slowly: unsure at the
    wardrobe, defeated, smiling at Peppi (its three outfits appear beside
    them), walking out dressed.
-   Story bars, a clock and short subtitles carry it; "What to wear, decided."
+   Story bars, a clock and short subtitles carry it; "Nothing to wear? Not anymore."
    lands over the last photo. The film is always dark, in both themes. At rest
    (reduced motion) it shows the last photo with the headline; without a script,
    the couple's last photo (a noscript image). */
@@ -1074,8 +1074,8 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .film-eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F08A6E; }
 .film-title { margin-top: 10px; font-family: var(--display); font-weight: 500; text-wrap: balance; font-size: clamp(2.8rem, 1.2rem + 5.6vw, 6.4rem); line-height: 0.98; letter-spacing: -0.03em; color: #F7F6F3; }
 .film-title .script { color: #F08A6E; display: inline-block; }
-/* The page's h1: what Peppi is, in plain words, under the film's line. */
-.film .film-kicker { margin-top: 14px; font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.5rem); font-style: italic; line-height: 1.2; letter-spacing: 0; color: #F7F6F3; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
+/* The small line under the headline: Bodoni italic in coral (ivory on phones). */
+.film .film-kicker { margin-top: 16px; font-family: var(--display); font-size: clamp(1.3rem, 1rem + 1.2vw, 2.2rem); font-style: italic; font-weight: 500; line-height: 1.15; letter-spacing: 0; color: #F08A6E; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5); }
 .film .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .film .w > span { display: inline-block; }
 .film-app { position: absolute; z-index: 3; top: 14%; right: 5%; left: auto; width: clamp(180px, 21vw, 250px); padding: 10px; background: #F7F6F3; color: #111111; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); opacity: 0; }
@@ -1094,7 +1094,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
   .film-app--left { right: auto; left: 4%; }
   /* On phones the line sits over the brighter part of the photo, where coral
      didn't read: ivory with a soft shadow instead (the owner's report). */
-  .film-eyebrow { color: #F7F6F3; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55); }
+  .film-eyebrow, .film .film-kicker { color: #F7F6F3; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55); }
   .film-eyebrow-2 { display: block; margin-top: 4px; }   /* its own line on phones */
   /* Square-ish, so more of each photo's width shows and no face is cut
      (site.js places each photo), and shaded from the bottom only: the side
