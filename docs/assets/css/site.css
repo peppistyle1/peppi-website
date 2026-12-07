@@ -1130,7 +1130,8 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
   .film-app--left { right: auto; left: 4%; }
   /* On phones the line sits over the brighter part of the photo, where coral
      didn't read: ivory with a soft shadow instead (the owner's report). */
-  .film-eyebrow, .film .film-kicker { color: var(--fx-ivory); text-shadow: 0 1px 10px color-mix(in srgb, var(--fx-black) 55%, transparent); }
+  .film-eyebrow { color: var(--fx-ivory); text-shadow: 0 1px 10px color-mix(in srgb, var(--fx-black) 55%, transparent); }
+  .film .film-kicker { text-shadow: 0 1px 10px color-mix(in srgb, var(--fx-black) 70%, transparent); }   /* coral as on desktop (the owner's choice), a deeper shadow over the photo */
   .film-eyebrow-2 { display: block; margin-top: 4px; }   /* its own line on phones */
   /* Square-ish, so more of each photo's width shows and no face is cut
      (site.js places each photo), and shaded from the bottom only: the side
