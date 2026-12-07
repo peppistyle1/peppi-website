@@ -569,8 +569,8 @@
   // only, in turn; without storage it's a random one). Each photo zooms out slowly around the
   // people while the story bars fill, the clock moves on and a subtitle says
   // the moment; in the third, Peppi's three outfits appear beside them, with a
-  // heart on Classic, the one they wear in the last. Then "Nothing to wear?
-  // Not anymore." rises over it and the film rests there (Replay plays it again).
+  // heart on Classic, the one they wear in the last. The headline, "Your best look.
+  // Straight from your own wardrobe.", is there from the first second; the film rests on the last photo (Replay plays it again).
   // Motion (motion.js, on the home page) does the movement; without it, or
   // with reduced motion, the film shows its last photo and the headline.
   const FILMS = {
@@ -683,7 +683,9 @@
       const { tx, ty, Dw, Dh } = placed[2];
       const rect = (b) => [b[0] * Dw + tx, b[1] * Dh + ty, b[2] * Dw + tx, b[3] * Dh + ty];
       const px = cfg.phone[0] * Dw + tx, py = cfg.phone[1] * Dh + ty;
-      const avoid = [[rect(cfg.heads[2]), 3], [[px - 36, py - 36, px + 36, py + 36], 6]];
+      // The headline is on screen the whole time, so the card keeps off it.
+      const hx = head.offsetLeft, hy = head.offsetTop;
+      const avoid = [[rect(cfg.heads[2]), 3], [[px - 36, py - 36, px + 36, py + 36], 6], [[hx, hy, hx + head.offsetWidth, hy + head.offsetHeight], 10]];
       const cw = app.offsetWidth || 150, ch = app.offsetHeight || 120;
       const spots = [
         { top: 34, left: 12 }, { top: 34, right: 12 },
@@ -741,7 +743,12 @@
       bars.forEach((b) => { b.style.transform = "scaleX(0)"; });
       sub.textContent = ""; app.style.opacity = "0"; app.style.transform = "";
       figs.forEach((f) => { f.style.opacity = "0"; }); heart.style.opacity = "0";
-      head.style.opacity = "0"; words.forEach((w) => { w.style.transform = "translateY(110%)"; });
+      // The headline is there from the first second (the owner's choice,
+      // 2026-12-07): it rises once, as the film starts, and stays on replays.
+      if (id === 1) {
+        head.style.opacity = "1";
+        words.forEach((w, k) => M.animate(w, { y: ["110%", "0%"] }, { type: "spring", stiffness: 160, damping: 18, delay: 0.1 + k * 0.08 }));
+      }
       for (let i = 0; i < frames.length; i++) {
         if (!live()) return;
         const f = frames[i];
@@ -766,12 +773,7 @@
         }
       }
       if (!live()) return;
-      // The last subtitle makes way for the headline, which sits where it was.
       say("");
-      head.style.opacity = "1";
-      if (eyebrow) M.animate(eyebrow, { opacity: [0, 1], y: [8, 0] }, { duration: 0.6 });
-      words.forEach((w, k) => M.animate(w, { y: ["110%", "0%"] }, { type: "spring", stiffness: 160, damping: 18, delay: 0.2 + k * 0.12 }));
-      if (kicker) M.animate(kicker, { opacity: [0, 1], y: [8, 0] }, { duration: 0.6, delay: 0.4 + words.length * 0.12 });
       replay.hidden = false;
     }
     replay.addEventListener("click", play);
