@@ -64,7 +64,7 @@ def guide_page(g, users):
     <section class="band band--tight">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">Three outfits · {_e(g["context"])}</span>
+          <span class="temp-row"><span class="eyebrow">Three outfits · {_e(g["context"])}</span><span class="seg seg--temp" data-temp-unit hidden></span></span>
           <h2>Classic, bold or relaxed.</h2>
         </div>
         <ul class="looks-grid guide-looks">
@@ -138,7 +138,8 @@ def hub_page(guides):
       <div class="wrap">
         <span class="eyebrow">Outfit ideas</span>
         <h1 style="margin-top:20px">What to wear, for <span class="script">every</span> occasion.</h1>
-        <p class="lede">[[{len(guides)} popular occasions (Peppi covers 40 in the app), three complete outfits each: a classic choice, a bold one and a relaxed one, with example photos, tips for the dress code and the weather, and what to avoid. With <a href="wardrobe.html">My wardrobe</a>, Peppi builds them from the clothes you already own.||Three outfits each for {len(guides)} popular occasions, or from <a href="index.html#wardrobe">your own clothes</a>.]]</p>
+        <p class="lede">[[{len(guides)} popular occasions (Peppi covers 40 in the app), three complete outfits each: a classic choice, a bold one and a relaxed one, with example photos, tips for the dress code and the weather, and what to avoid. With <a href="wardrobe.html">My wardrobe</a>, Peppi builds them from the clothes you already own.||Three outfits each for {len(guides)} popular occasions, or from <a href="wardrobe.html">your own clothes</a>.]]</p>
+        <p class="temp-row small muted" style="margin-top:20px">Temperatures in <span class="seg seg--temp" data-temp-unit hidden></span></p>
       </div>
     </section>
 

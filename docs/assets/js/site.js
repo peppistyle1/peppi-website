@@ -283,6 +283,88 @@
     return value;
   }
 
+  /* ---------- Temperatures: °C or °F ---------- */
+  // Every temperature on the site is written in Celsius ("13°C"). Each one is
+  // wrapped in a span that keeps the Celsius value, and shown in the unit the
+  // visitor picks with any °C/°F switch ([data-temp-unit]); the choice is kept
+  // in this browser (localStorage, no cookie). Before a choice, visitors whose
+  // browser language is set to a Fahrenheit country (the US and a few more)
+  // start in °F. Text written later (the rotating occasions, the film card)
+  // is caught by a MutationObserver and shown in the same unit.
+  function initTemps() {
+    const KEY = "peppi-temp-unit";
+    const F_REGIONS = ["US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH"];
+    const TEMP = /(-?\d+)°C/g;
+    const guess = () => {
+      const lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+      const region = (lang.split("-")[1] || "").toUpperCase();
+      return F_REGIONS.includes(region) ? "F" : "C";
+    };
+    let unit;
+    try { unit = localStorage.getItem(KEY); } catch (e) { unit = null; }
+    if (unit !== "C" && unit !== "F") unit = guess();
+
+    const show = (c) => (unit === "F" ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c}°C`);
+    const paint = (span) => { span.textContent = show(Number(span.dataset.c)); };
+
+    // Splits a text node around each "N°C" into text and temperature spans.
+    const wrap = (node) => {
+      const text = node.nodeValue;
+      TEMP.lastIndex = 0;
+      if (!TEMP.test(text)) return;
+      const parent = node.parentNode;
+      if (!parent || (parent.classList && parent.classList.contains("temp"))) return;
+      const tag = parent.nodeName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "TITLE" || tag === "TEXTAREA") return;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      text.replace(TEMP, (match, c, at) => {
+        if (at > last) frag.appendChild(document.createTextNode(text.slice(last, at)));
+        const span = document.createElement("span");
+        span.className = "temp";
+        span.dataset.c = c;
+        paint(span);
+        frag.appendChild(span);
+        last = at + match.length;
+        return match;
+      });
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      parent.replaceChild(frag, node);
+    };
+    const scan = (root) => {
+      if (root.nodeType === Node.TEXT_NODE) { wrap(root); return; }
+      if (root.nodeType !== Node.ELEMENT_NODE) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(wrap);
+    };
+    scan(document.body);
+    if ("MutationObserver" in window) {
+      new MutationObserver((records) => records.forEach((r) => {
+        if (r.type === "characterData") wrap(r.target);
+        else r.addedNodes.forEach(scan);
+      })).observe(document.body, { subtree: true, childList: true, characterData: true });
+    }
+
+    // The switches: two buttons each, kept in step with one another.
+    const groups = $$("[data-temp-unit]");
+    const sync = () => groups.forEach((g) => $$("button", g).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === unit))));
+    groups.forEach((g) => {
+      g.innerHTML = '<button type="button" data-value="C" aria-label="Celsius">°C</button><button type="button" data-value="F" aria-label="Fahrenheit">°F</button>';
+      g.setAttribute("role", "group");
+      g.setAttribute("aria-label", "Temperature unit");
+      $$("button", g).forEach((b) => b.addEventListener("click", () => {
+        unit = b.dataset.value;
+        try { localStorage.setItem(KEY, unit); } catch (e) { /* private mode: this page only */ }
+        $$(".temp").forEach(paint);
+        sync();
+      }));
+      g.hidden = false;
+    });
+    sync();
+  }
+
   /* ---------- Home: three looks, rotating through the occasions ---------- */
   // Starts at a random occasion each visit (startAtRandom); the next one
   // loads in the background (each one shown fetches the one after), and an occasion only
@@ -1044,6 +1126,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initSignup();
     initHeader();
+    initTemps();
     initMore();
     initFilm();
     initBoard();
