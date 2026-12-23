@@ -424,6 +424,13 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .tryon-tile.is-result svg { color: var(--fx-red); }
 .tryon-op { font-family: var(--display); font-size: 1.6rem; opacity: 0.8; }
 .tryon-tile { margin: 0; }
+/* The Wardrobe page's real example: photos fill the tiles. */
+.tryon-art--photos { max-width: 600px; margin: 0; row-gap: 40px; }
+.tryon-tile--photo { padding: 0; overflow: visible; background: var(--fx-paper-2); }
+.tryon-tile--photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tryon-tile--photo.is-result { outline: 2px solid var(--fx-coral); outline-offset: 3px; }
+.tryon-cap { position: absolute; bottom: -26px; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--fx-white) 80%, transparent); white-space: nowrap; }
+.tryon-note { grid-column: 1 / -1; text-align: center; font-size: 0.78rem; color: color-mix(in srgb, var(--fx-white) 70%, transparent); }
 
 /* ---------- Plans ---------- */
 .plans-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-bottom: 34px; }
