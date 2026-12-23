@@ -268,7 +268,7 @@ ul, ol { margin: 0; padding: 0; }
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav a {
   color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 10px 12px; transition: color 0.2s;
+  padding: 10px 12px; transition: color 0.2s; white-space: nowrap;
 }
 .nav a:hover { color: var(--gold-text); }
 .nav a[aria-current="page"] { color: var(--gold-text); text-decoration: underline; text-underline-offset: 0.5em; }
@@ -285,7 +285,7 @@ ul, ol { margin: 0; padding: 0; }
 .menu-btn[aria-expanded="true"] span::before { transform: translateY(5px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span::after { transform: translateY(-5px) rotate(-45deg); }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .menu-btn { display: inline-flex; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%;

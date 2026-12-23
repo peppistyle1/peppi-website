@@ -9,6 +9,7 @@ and is wrapped in src/layout.html. Tokens such as {{garment:dress}} or
 {{icon:heart}} are replaced with the inline SVGs below. Standard library only.
 """
 import hashlib
+from html import escape as html_escape
 import json
 import re
 import shutil
@@ -158,6 +159,7 @@ NAV = [
     ("how", "index.html#how", "How it works"),
     ("ideas", "outfit-ideas.html", "Outfit ideas"),
     ("dna", "style-dna.html", "Style DNA"),
+    ("wardrobe", "wardrobe.html", "Wardrobe"),
     ("tryon", "try-on.html", "Try-on"),
     ("plans", "plans.html", "Plans"),
     ("faq", "faq.html", "FAQ"),
@@ -253,7 +255,8 @@ def structured_data(canonical, meta, extra):
          "logo": f"{SITE}/assets/img/icon-512.png"},
         {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Peppi", "url": f"{SITE}/", "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "WebPage", "@id": canonical, "url": canonical, "name": meta["title"], "description": meta["description"],
-         "isPartOf": {"@id": f"{SITE}/#site"}},
+         "isPartOf": {"@id": f"{SITE}/#site"}, "inLanguage": "en",
+         **({"keywords": ", ".join(meta["keywords"])} if meta.get("keywords") else {})},
         *extra,
     ]
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
@@ -321,6 +324,12 @@ def build():
             "credits": credits_html() if meta.get("credits") else "",
             "content": body,
             "jsonld": structured_data(canonical, meta, data),
+            # Search keywords (the owner, 2026-12-23): each page's "keywords"
+            # list in its JSON comment, also in its structured data. Google
+            # ignores this tag; Bing and others read it. Keep them true to
+            # what Peppi does.
+            "keywords": (f'<meta name="keywords" content="{html_escape(", ".join(meta["keywords"]))}">'
+                         if meta.get("keywords") else ""),
         }.items():
             html = html.replace("{{" + key + "}}", value)
         html = re.sub(r'(assets/img/(?:looks|ai)/[\w.-]+\.jpg)"', rf'\1?v={photos_v}"', html)
