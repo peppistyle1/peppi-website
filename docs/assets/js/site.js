@@ -569,20 +569,14 @@
     const fig = $("#turn-figure");
     if (!fig) return;
     const marker = $("#turn-marker");
-    // Which drawing to show, mirrored or not, and where the marker sits on the ring.
-    const views = { Front: ["front", false, 50, 1], Left: ["side", true, 93, 11], Back: ["back", false, 50, 21], Right: ["side", false, 7, 11] };
-    const groups = $$("g[data-view]", fig);
-    const side = groups.find((g) => g.dataset.view === "side");
+    // The real 360° view's four pictures (made by Peppi's AI, 2026-12-23),
+    // cross-fading; and where the marker sits on the ring for each side.
+    const views = { Front: [50, 1], Left: [93, 11], Back: [50, 21], Right: [7, 11] };
+    const photos = $$("img[data-view]", fig);
     const caption = $("#turn-caption");
     const set = (v) => {
-      const [show, mirror, left, bottom] = views[v];
-      // SVG elements have no .hidden property, so use the attribute.
-      groups.forEach((g) => {
-        if (g.dataset.view === show) g.removeAttribute("hidden");
-        else g.setAttribute("hidden", "");
-      });
-      if (mirror) side.setAttribute("transform", "translate(60 0) scale(-1 1)");
-      else side.removeAttribute("transform");
+      const [left, bottom] = views[v];
+      photos.forEach((img) => img.classList.toggle("is-on", img.dataset.view === v));
       marker.style.setProperty("--x", left);
       marker.style.setProperty("--y", bottom);
       caption.textContent = {

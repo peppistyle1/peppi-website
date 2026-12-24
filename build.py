@@ -284,7 +284,7 @@ def build():
     # file names stay the same when a photo is replaced. The script builds
     # the other sets' addresses, so it reads the version off <body>.
     photos = hashlib.sha256()
-    for path in sorted([*(OUT / "assets/img/looks").glob("*.jpg"), *(OUT / "assets/img/ai").glob("*.jpg"), *(OUT / "assets/img/wardrobe").glob("*.jpg")]):
+    for path in sorted([*(OUT / "assets/img/looks").glob("*.jpg"), *(OUT / "assets/img/ai").glob("*.jpg"), *(OUT / "assets/img/wardrobe").glob("*.jpg"), *(OUT / "assets/img/tryon").glob("*.jpg")]):
         photos.update(path.name.encode() + path.read_bytes())
     photos_v = photos.hexdigest()[:10]
     layout = layout.replace("{{photos_v}}", photos_v)
@@ -332,7 +332,7 @@ def build():
                          if meta.get("keywords") else ""),
         }.items():
             html = html.replace("{{" + key + "}}", value)
-        html = re.sub(r'(assets/img/(?:looks|ai|wardrobe)/[\w.-]+\.jpg)"', rf'\1?v={photos_v}"', html)
+        html = re.sub(r'(assets/img/(?:looks|ai|wardrobe|tryon)/[\w.-]+\.jpg)"', rf'\1?v={photos_v}"', html)
         (OUT / f"{slug}.html").write_text(clean_links(render(html)))
         if meta.get("robots", "").startswith("noindex"):
             continue
