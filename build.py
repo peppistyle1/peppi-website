@@ -226,9 +226,40 @@ def clean_links(html):
     return re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', short, html)
 
 
-APP_DESCRIPTION = ("An AI stylist app: tell Peppi where you're going, when and how dressed up you want to be, "
+# Search keywords on every indexed page (the owner, 2026-12-23: "the style
+# keywords for Peppi AI fashion stylist"), after the page's own.
+BRAND_KEYWORDS = ["Peppi", "Peppi AI", "Peppi AI stylist", "AI fashion stylist", "AI stylist app", "AI outfit generator"]
+# The styles Peppi dresses people in (its Style DNA directions, style
+# inspirations and Alternative & Expressive occasions), on the pages about
+# style: the home page, Style DNA, Outfit ideas and About.
+STYLE_KEYWORDS = [
+    "classic style", "smart casual", "business casual", "quiet luxury", "old money style", "minimalist style",
+    "sport elegant", "athleisure", "streetwear", "luxury streetwear", "romantic style", "bohemian style", "boho chic",
+    "edgy style", "bold style", "modern elegance", "high fashion", "model off-duty style", "timeless casual",
+    "vintage style", "Y2K fashion", "retro style", "avant-garde fashion", "goth fashion", "cyberpunk techwear",
+    "steampunk outfits", "festival outfits", "Burning Man outfits", "cosplay outfits", "punk style",
+    "men's style", "women's style", "style inspiration",
+]
+STYLE_PAGES = {"index", "style-dna", "outfit-ideas", "about"}
+
+
+def with_site_keywords(slug, meta):
+    """The page's keywords, then Peppi's brand terms and, on the style
+    pages, the styles; each once, whatever its case."""
+    if not meta.get("keywords"):
+        return meta
+    seen, merged = set(), []
+    for k in [*meta["keywords"], *BRAND_KEYWORDS, *(STYLE_KEYWORDS if slug in STYLE_PAGES else [])]:
+        if k.lower() not in seen:
+            seen.add(k.lower())
+            merged.append(k)
+    return {**meta, "keywords": merged}
+
+
+APP_DESCRIPTION = ("An AI fashion stylist app: tell Peppi where you're going, when and how dressed up you want to be, "
                    "and it checks the weather and gives you three complete outfits, each with a real photo. "
-                   "Style DNA learns your taste from the looks you save, and virtual try-on shows a look on your own photo.")
+                   "Style DNA learns your taste, from classic and smart casual to quiet luxury, streetwear and bohemian, "
+                   "and virtual try-on shows a look on your own photo.")
 
 
 def page_data(slug, body):
@@ -238,6 +269,7 @@ def page_data(slug, body):
         return [{"@type": "MobileApplication", "name": "Peppi", "url": f"{SITE}/",
                  "operatingSystem": "Android, iOS", "applicationCategory": "LifestyleApplication",
                  "description": APP_DESCRIPTION, "image": f"{SITE}/assets/img/icon-512.png",
+                 "keywords": ", ".join([*BRAND_KEYWORDS, *STYLE_KEYWORDS]),
                  "publisher": {"@id": f"{SITE}/#org"}}]
     if slug == "faq":
         plain = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip()
@@ -307,6 +339,7 @@ def build():
 
     urls = []
     for slug, meta, body, data, source in pages:
+        meta = with_site_keywords(slug, meta)
         path = "" if slug == "index" else slug
         canonical = f"{SITE}/{path}"
         html = layout
