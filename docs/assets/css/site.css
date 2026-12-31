@@ -22,9 +22,20 @@
   src: url(../fonts/inter-tight-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: 'Courgette';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/courgette-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-/* Peppi website: the editorial lookbook (look B).
-   Paper and ink, with one red for emphasis (coral on ink). Bodoni Moda for
+/* Peppi website: the editorial lookbook (look B), in the new look's colours
+   (2026-12-30): the logo's blue and green on warm paper and ink. Blue for
+   buttons, links and labels, green for the italic words, and the main
+   buttons run blue to green like the logo's lower ribbon; the logo keeps its
+   own colours and the hangers the logo's red to orange. No other gradients. Bodoni Moda for
    the voice, Inter Tight for everything you read. Square edges and thin
    rules instead of cards and shadows; ink bands carry the brand moments. */
 
@@ -34,8 +45,8 @@
      below goes through one of these (Hallmark audit, 2026-12-07). */
   --fx-amber: #8A5E0A;
   --fx-black: #000000;
-  --fx-blush: #FBE0D7;
-  --fx-coral: #F08A6E;
+  --fx-blush: #E6EEFB;
+  --fx-coral: #8AB4FF;      /* the blue, lightened for ink and photos */
   --fx-green: #1F7A56;
   --fx-grey: #8E897F;
   --fx-grey-light: #A8A49C;
@@ -48,10 +59,16 @@
   --fx-night-line: #3A3833;
   --fx-paper-2: #EFEDE8;
   --fx-paper-3: #E4E1DA;
-  --fx-red: #C8361B;
-  --fx-red-text: #B8301A;
+  --fx-red: #2A64D4;
+  --fx-red-text: #2A64D4;
+  --fx-cream: #FFF5E8;      /* the home film's headline */
+  --fx-apricot: #9BE8C9;    /* the home film's second line: the logo's green, softened */
   --fx-shade: #0A0A09;
   --fx-stone: #5A5650;
+  --fx-blue: #2A64D4;        /* the logo's blue, fixed: on the phones' white screens */
+  --fx-green-text: #0F7A5C;  /* the logo's green, fixed */
+  --fx-purple-deep: #1F4FA8;  /* hover: a deeper blue */
+  --fx-green-deep: #0B6A50;
   --fx-taste-blue: #2A78D6;
   --fx-taste-blue-dark: #3987E5;
   --fx-taste-green: #1BAF7A;
@@ -60,19 +77,22 @@
   --fx-taste-orange-dark: #D95926;
   --fx-white: #FFFFFF;
 
-  /* Ink bands, the same in both themes */
-  --night: #111111;
-  --night-2: #1C1B19;
-  --gold: #F08A6E;          /* coral: the accent on ink */
-  --on-night: #F7F6F3;
-  --on-night-muted: #C9C5BD;
-  --night-line: #3A3833;
-  --dna-1: #A32C16;
-  --dna-2: #C8361B;
-  --dna-3: #7E2212;
-  --heart: #C8361B;
-  --red: #C8361B;           /* fills */
-  --emph: #C8361B;          /* the italic accent words */
+  /* The bands that were ink (2026-12-30: the owner wanted no dark bands; they
+     are warm paper now, one step darker than the page. The dark theme keeps ink.) */
+  --night: #EFEDE8;
+  --night-2: #FFFFFF;
+  --gold: #2A64D4;          /* the accent in the bands */
+  --on-night: #111111;
+  --on-night-muted: #5A5650;
+  --on-night-accent-ink: #F7F6F3;
+  --night-line: #D9D6CF;
+  --dna-1: #2A64D4;
+  --dna-2: #18A88A;
+  --dna-3: #1F4FA8;
+  --heart: #E8283D;
+  --red: #2A64D4;           /* fills */
+  --emph: #0F7A5C;          /* the italic accent words: the logo's green, 4.9:1 on paper */
+
 
   /* Paper (light theme) */
   --paper: #F7F6F3;
@@ -82,18 +102,16 @@
   --muted: #5A5650;
   --line: #D9D6CF;
   --rule: #111111;
-  --accent: #111111;
-  --accent-ink: #F7F6F3;
+  --accent: #2A64D4;        /* buttons: the logo's blue, 5:1 with their text */
+  --accent-2: #0F7A5C;      /* where the main buttons' fill ends: the logo's green */
+  --accent-ink: #FFFFFF;
   --link: #111111;
-  --gold-text: #B8301A;     /* red for small text: 5:1 on paper and tint */
+  --gold-text: #2A64D4;     /* blue for small text: 5:1 on paper */
   --teal: #00796B;
   --high: #1F7A56;
   --medium: #9A6A0C;
   --low: #6E6A63;
   --shadow: 0 30px 50px -36px rgba(17, 17, 17, 0.45);
-  --logo-tile: #111111;
-  --logo-line: #F7F6F3;
-  --logo-accent: #F08A6E;
 
   /* Type */
   --display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
@@ -120,6 +138,8 @@
   :root:not([data-theme="light"]) {
     --night: #0A0A09;
     --night-2: #151412;
+  --on-night: #F7F6F3; --on-night-muted: #C9C5BD; --on-night-accent-ink: #111111; --night-line: #3A3833; --gold: #8AB4FF;
+    --on-night: #F7F6F3; --on-night-muted: #C9C5BD; --on-night-accent-ink: #111111; --night-line: #3A3833; --gold: #8AB4FF;
     --paper: #121110;
     --paper-2: #1A1917;
     --card: #1F1E1B;
@@ -127,19 +147,17 @@
     --muted: #B3AEA4;
     --line: #34322E;
     --rule: #F2F0EB;
-    --accent: #F2F0EB;
+    --accent: #8AB4FF;
+    --accent-2: #6FE3BC;
     --accent-ink: #111111;
     --link: #F2F0EB;
-    --gold-text: #F08A6E;
+    --gold-text: #8AB4FF;
     --teal: #4DB6AC;
     --high: #4CC995;
     --medium: #F0B84A;
     --low: #9A968E;
     --shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.8);
-    --logo-tile: #F7F6F3;
-    --logo-line: #111111;
-    --logo-accent: #C8361B;
-    --emph: #F08A6E;
+    --emph: #6FE3BC;
     color-scheme: dark;
   }
 }
@@ -153,19 +171,17 @@
   --muted: #B3AEA4;
   --line: #34322E;
   --rule: #F2F0EB;
-  --accent: #F2F0EB;
+  --accent: #8AB4FF;
+  --accent-2: #6FE3BC;
   --accent-ink: #111111;
   --link: #F2F0EB;
-  --gold-text: #F08A6E;
+  --gold-text: #8AB4FF;
   --teal: #4DB6AC;
   --high: #4CC995;
   --medium: #F0B84A;
   --low: #9A968E;
   --shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.8);
-  --logo-tile: #F7F6F3;
-  --logo-line: #111111;
-  --logo-accent: #C8361B;
-  --emph: #F08A6E;
+  --emph: #6FE3BC;
   color-scheme: dark;
 }
 
@@ -219,17 +235,12 @@ ul, ol { margin: 0; padding: 0; }
   --line: var(--night-line);
   --rule: var(--on-night);
   --gold-text: var(--gold);
-  --accent: var(--on-night);
-  --accent-ink: var(--fx-ink);
+  --accent: var(--gold);
+  --accent-ink: var(--on-night-accent-ink);
   --card: var(--night-2);
   --paper-2: var(--night-2);
 }
-.band--tryon { background: var(--night-2); }
-.band--dna {
-  background: var(--dna-1);
-  color: var(--fx-ivory); --ink: var(--fx-ivory); --muted: color-mix(in srgb, var(--fx-ivory) 86%, transparent); --link: var(--fx-ivory); --line: color-mix(in srgb, var(--fx-ivory) 30%, transparent);
-  --rule: var(--fx-ivory); --gold-text: var(--fx-ivory); --accent: var(--fx-ivory); --accent-ink: var(--fx-ink);
-}
+.band--tryon, .band--dna { background: var(--night); }
 
 .eyebrow {
   font-family: var(--body);
@@ -242,7 +253,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 .script { font-family: var(--display); font-style: italic; font-weight: 500; color: var(--emph); letter-spacing: -0.01em; }
 .band--night .script, .band--tryon .script { color: var(--gold); }
-.band--dna .script { color: var(--fx-ivory); }
+.band--dna .script { color: var(--emph); }
 .lede { font-size: var(--step-1); color: var(--muted); max-width: 40ch; line-height: 1.55; }
 .muted { color: var(--muted); }
 .small { font-size: var(--step--1); }
@@ -259,21 +270,18 @@ ul, ol { margin: 0; padding: 0; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 0 26px;
   font: 600 0.85rem/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase;
-  background: var(--b); color: var(--t);
-  text-decoration: none; border: 1px solid var(--b);
+  --b2: var(--accent-2, var(--b));
+  background: linear-gradient(120deg, var(--b), var(--b2)) border-box; color: var(--t);
+  text-decoration: none; border: 1px solid transparent;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
   cursor: pointer;
 }
-.btn:hover { --b: var(--red); color: var(--fx-ivory); }
+.btn:hover { --b: var(--fx-purple-deep); --b2: var(--fx-green-deep); color: var(--fx-ivory); }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn--ghost:hover { background: transparent; color: var(--gold-text); border-color: currentColor; }
 
-/* ---------- Logo ---------- */
-.logo .logo-tile { fill: var(--logo-tile); }
-.logo g { fill: none; stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; }
-.logo .logo-line { stroke: var(--logo-line); }
-.logo .logo-accent { stroke: var(--logo-accent); }
+/* ---------- Logo: drawn in its own fixed colours (build.py) ---------- */
 
 /* ---------- Header ---------- */
 .site-header {
@@ -286,10 +294,19 @@ ul, ol { margin: 0; padding: 0; }
   padding-top: env(safe-area-inset-top, 0px);
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+/* Desktop: the menu in the middle of the bar, the light/dark button at the
+   far right. No logo in the bar (the owner, 2026-12-30): the home page shows
+   it in its hero, and the footer's logo links home. */
+@media (min-width: 1181px) {
+  .site-header .wrap { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  .site-header .brand { grid-column: 1; justify-self: start; }
+  .site-header .nav { grid-column: 2; margin-left: 0; }
+  .site-header .theme-btn { grid-column: 3; justify-self: end; margin-left: 0; }
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .brand:hover { color: var(--ink); }
-.brand .logo { width: 48px; height: 48px; flex: none; }
-.brand-name { font-family: var(--display); font-weight: 700; font-size: 2.125rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
+.brand .logo { width: 56px; height: 70px; flex: none; }
+.brand-name { font-family: "Courgette", "Bradley Hand", cursive; font-weight: 400; font-size: 2.5rem; line-height: 1; color: var(--ink); padding-top: 0.12em; }
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav a {
   color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase;
@@ -298,6 +315,22 @@ ul, ol { margin: 0; padding: 0; }
 .nav a:hover { color: var(--gold-text); }
 .nav a[aria-current="page"] { color: var(--gold-text); text-decoration: underline; text-underline-offset: 0.5em; }
 .nav .nav-cta { color: var(--gold-text); font-weight: 600; margin-left: 8px; }
+.nav { margin-left: auto; }
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; padding: 0; margin-left: -6px;
+  background: none; border: 1px solid var(--rule); color: var(--ink); cursor: pointer;
+}
+.theme-btn:hover { color: var(--gold-text); border-color: currentColor; }
+.theme-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* show the mode it switches to: a moon on light pages, a sun on dark ones */
+.theme-sun { display: none; }
+:root[data-theme="dark"] .theme-sun { display: block; }
+:root[data-theme="dark"] .theme-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-moon { display: none; }
+}
 .menu-btn {
   display: none; background: none; border: 1px solid var(--rule); color: var(--ink);
   min-height: 44px; padding: 0 14px; font: 600 0.8rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; gap: 10px; align-items: center; cursor: pointer;
@@ -311,7 +344,8 @@ ul, ol { margin: 0; padding: 0; }
 .menu-btn[aria-expanded="true"] span::after { transform: translateY(-5px) rotate(-45deg); }
 
 @media (max-width: 1180px) {
-  .menu-btn { display: inline-flex; }
+  .menu-btn { display: inline-flex; margin-left: auto; }
+  .theme-btn { margin-left: 0; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%;
     flex-direction: column; align-items: stretch; gap: 0;
@@ -325,23 +359,27 @@ ul, ol { margin: 0; padding: 0; }
   .nav .nav-cta { margin: 0; border-bottom: 0; }
 }
 @media (max-width: 420px) {
-  .brand .logo { width: 38px; height: 38px; }
-  .brand-name { font-size: 1.6rem; }
+  .brand .logo { width: 46px; height: 58px; }
+  .brand-name { font-size: 2rem; }
 }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 
 /* ---------- Footer: the logo and one row of links, then the small print ---------- */
 .site-footer {
   background: var(--night); color: var(--on-night-muted);
-  --logo-tile: var(--fx-ivory); --logo-line: var(--fx-ink); --logo-accent: var(--fx-red);
+  border-top: 1px solid var(--rule);
 }
 .site-footer .wrap { padding-block: 44px 24px; }
 .site-footer a { color: var(--on-night); text-decoration: none; }
 .site-footer a:hover { color: var(--gold); }
-.site-footer .brand--footer, .site-footer .brand--footer:hover { color: var(--on-night); }
+.site-footer .brand--footer, .site-footer .brand--footer:hover, .site-footer .brand-name { color: var(--on-night); }
 .brand--footer { gap: 10px; }
-.brand--footer .logo { width: 40px; height: 40px; }
-.brand--footer .brand-name { font-size: 1.375rem; }
+.brand--hero { gap: 14px; }
+.brand--hero .logo { width: 72px; height: 90px; }
+.brand--hero .brand-name { font-size: 3.3rem; }
+@media (max-width: 420px) { .brand--hero .logo { width: 56px; height: 70px; } .brand--hero .brand-name { font-size: 2.6rem; } }
+.brand--footer .logo { width: 48px; height: 60px; }
+.brand--footer .brand-name { font-size: 1.9rem; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; padding-bottom: 28px; border-bottom: 1px solid var(--night-line); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .footer-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding-block: 10px; }
@@ -401,6 +439,8 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .feature-icon { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--rule); color: var(--ink); margin-bottom: 6px; }
 .band--tint .feature-icon { background: var(--card); }
 .feature-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.icon-hanger, .feature-icon svg.icon-hanger { stroke: url(#hanger-paint); }
+.paint-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .feature p { color: var(--muted); }
 .feature .quote { font-family: var(--mono); font-size: 0.8rem; color: var(--ink); background: var(--paper-2); padding: 8px 10px; justify-self: start; }
 .band--tint .feature .quote { background: var(--card); }
@@ -432,7 +472,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .bar-top em { font-style: normal; font-family: var(--mono); font-size: 0.75rem; color: var(--fx-green); margin-left: 6px; }
 .bar-top em.down { color: var(--fx-red-text); }
 .bar-track { height: 6px; background: var(--fx-paper-3); overflow: hidden; }
-.bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--fx-coral), var(--fx-red)); width: var(--w); transform-origin: left; transition: transform 0.8s var(--ease); }   /* site.js grows it with scaleX, never its width */
+.bar-fill { height: 100%; border-radius: inherit; background: var(--red); width: var(--w); transform-origin: left; transition: transform 0.8s var(--ease); }   /* site.js grows it with scaleX, never its width */
 .prefs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
 .prefs li { font-size: 0.82rem; padding: 6px 10px; background: var(--fx-paper-2); display: inline-flex; gap: 6px; align-items: center; }
 .prefs b { font-family: var(--mono); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -470,7 +510,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .badge { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 9px; border: 1px solid currentColor; }
 .plan--discover .badge { color: var(--teal); }
 .plan--signature .badge { color: var(--accent); }
-.plan--couture { background: var(--night); color: var(--on-night); border-color: var(--night); --ink: var(--on-night); --muted: var(--on-night-muted); --line: var(--night-line); --paper-2: var(--night-2); --gold-text: var(--gold); --accent: var(--on-night); --accent-ink: var(--fx-ink); }
+.plan--couture { background: var(--night); color: var(--on-night); border-color: var(--night); --ink: var(--on-night); --muted: var(--on-night-muted); --line: var(--night-line); --paper-2: var(--night-2); --gold-text: var(--gold); --accent: var(--on-night); --accent-ink: var(--on-night-accent-ink); }
 .plan--couture .badge { color: var(--gold); }
 .plan-tagline { font-family: var(--display); font-style: italic; font-size: 1.6rem; line-height: 1.15; color: var(--gold-text); }
 .plan--couture .plan-tagline { color: var(--gold); }
@@ -502,7 +542,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .wrow { display: grid; grid-template-columns: 112px minmax(0, 1fr) 60px; gap: 12px; align-items: center; font-size: 0.9rem; }
 .wrow .num { text-align: right; }
 .wrow-track { height: 12px; background: var(--paper-2); overflow: hidden; }
-.wrow-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--dna-1), var(--dna-2)); }   /* redrawn on each slider move, so nothing to animate */
+.wrow-fill { height: 100%; border-radius: inherit; background: var(--dna-2); }   /* redrawn on each slider move, so nothing to animate */
 .conf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
 .conf-scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1 1 260px; max-width: 360px; }
 .conf-scale span { height: 6px; background: var(--paper-2); transition: background 0.3s; }
@@ -545,9 +585,9 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .turntable .marker { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--fx-coral); box-shadow: 0 0 0 5px color-mix(in srgb, var(--fx-coral) 25%, transparent);
   /* Moved round the ring by transform (site.js sets --x and --y, percent of the square turntable). */
   left: 0; bottom: 0; transform: translate(calc(var(--x, 50) * 1cqw - 6px), calc(var(--y, 1) * -1cqw)); transition: transform 0.6s var(--ease); }
-.band--tryon .seg { background: transparent; border-color: color-mix(in srgb, var(--fx-ivory) 50%, transparent); }
-.band--tryon .seg button { color: color-mix(in srgb, var(--fx-ivory) 85%, transparent); }
-.band--tryon .seg button[aria-pressed="true"] { background: var(--fx-ivory); color: var(--fx-ink); }
+.band--tryon .seg { background: transparent; border-color: var(--line); }
+.band--tryon .seg button { color: var(--muted); }
+.band--tryon .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 
 .tips { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; counter-reset: tip; }
 .tips li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -672,6 +712,34 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .masthead-foot { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-start; justify-content: space-between; }
 .masthead-foot p { flex: 1 1 420px; min-width: 0; font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.55; max-width: 36em; }
 .masthead-foot em { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.12em; line-height: 1; color: var(--emph); white-space: nowrap; }
+/* The hero (2026-12-30): the headline and the app's phone side by side;
+   on phones the text comes first and the phone under it. */
+.masthead--phone .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: clamp(40px, 6vw, 96px); }
+.hero-text { flex: 1 1 460px; min-width: 0; display: grid; gap: 22px; align-content: center; }
+.hero-title { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(2.8rem, 1.5rem + 4.4vw, 5.6rem); line-height: 1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.hero-title em { display: block; margin-top: 0.28em; font-style: italic; font-size: 0.5em; line-height: 1.15; letter-spacing: -0.01em; color: var(--emph); }
+.hero-text > p:not(.hero-title) { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.55; max-width: 34em; }
+.masthead--phone .wrap { display: grid; justify-content: stretch; gap: clamp(36px, 5vw, 64px); }
+.masthead--phone .hero-text { max-width: 760px; justify-self: center; justify-items: center; text-align: center; }   /* centred above the phones (the owner, 2026-12-30) */
+.masthead--phone .hero-text > p:not(.hero-title) { margin-inline: auto; }
+.masthead--phone .more summary { justify-content: center; }
+/* The three phones spread over the page (the owner, 2026-12-30): Outfit Ideas
+   a step down and tilted left, Your outfit in front, My wardrobe further down
+   and tilted right. On narrow screens they stack, nudged left and right. */
+.hero-phones { width: 100%; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.5vw, 56px); align-items: stretch; }
+.hero-phones .app-phone { margin: 0; display: flex; justify-content: center; }
+.hero-phones .phone { max-width: 300px; display: flex; flex-direction: column; }   /* the three phones the same size */
+.hero-phones .phone-screen { flex: 1; }
+.app-phone--ideas { transform: translateY(72px) rotate(-3deg); }
+.app-phone--tryon { position: relative; z-index: 1; }
+.app-phone--wardrobe { transform: translateY(128px) rotate(3deg); }
+.hero-phones .hero-note { grid-column: 1 / -1; max-width: 620px; justify-self: center; margin-top: 140px; }
+@media (max-width: 820px) {
+  .hero-phones { grid-template-columns: minmax(0, 320px); justify-content: center; gap: 36px; }
+  .app-phone--ideas { transform: translateX(-18px) rotate(-2deg); }
+  .app-phone--wardrobe { transform: translateX(18px) rotate(2deg); }
+  .hero-phones .hero-note { margin-top: 0; }
+}
 .more { flex: 1 1 420px; min-width: 0; max-width: 36em; }
 .more summary { display: none; }
 @media (max-width: 760px) {
@@ -761,8 +829,8 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .signup--footer .signup-row { max-width: 520px; }
 .signup--footer .signup-row input { background: var(--night-2); color: var(--on-night); border-color: var(--night-line); }
 .signup--footer .signup-row input::placeholder { color: var(--on-night-muted); }
-.signup--footer .btn { --b: var(--fx-ivory); --t: var(--fx-ink); }
-.signup--footer .btn:hover { --b: var(--red); color: var(--fx-ivory); }
+.signup--footer .btn { --b: var(--accent); --t: var(--accent-ink); }
+.signup--footer .btn:hover { --b: var(--fx-purple-deep); --b2: var(--fx-green-deep); color: var(--fx-ivory); }
 .signup--footer .signup-note, .signup--footer.is-done .signup-note { color: var(--on-night-muted); }
 .signup--footer.is-error .signup-note { color: var(--gold); }
 @media (max-width: 420px) {
@@ -774,6 +842,69 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .phone { width: 100%; max-width: 320px; background: var(--fx-ink); border-radius: 46px; padding: 12px; box-shadow: 0 40px 60px -30px color-mix(in srgb, var(--fx-ink) 45%, transparent), inset 0 0 0 1.5px color-mix(in srgb, var(--fx-ivory) 8%, transparent); }
 .phone-screen { background: var(--fx-white); color: var(--fx-ink); border-radius: 36px; overflow: hidden; padding: 18px 16px 20px; display: grid; gap: 10px; }
 .phone-notch { height: 6px; width: 72px; border-radius: 3px; background: var(--fx-paper-3); justify-self: center; }
+/* The Outfit Ideas phone (the app's Style tab at launch, 2026-12-29): two
+   occasions over "Outfit Ideas", the two photos side by side, and the user's
+   own pieces for each idea. A new pair every few seconds, as at each launch
+   (site.js, initIdeas); the screen is white in both themes. */
+.phone-screen { align-content: start; }
+.app-phone--ideas .phone-screen { display: flex; flex-direction: column; }
+.app-phone--ideas .phone-brand { align-self: center; }
+.ideas-screen { flex: 1; display: grid; }
+.ideas-set { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 10px; opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s 0.6s; }
+.ideas-set.is-on { opacity: 1; visibility: visible; transition: opacity 0.6s var(--ease) 0.2s, visibility 0s; }
+.ideas-occ { font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.2; letter-spacing: -0.01em; text-align: center; color: var(--fx-ink); white-space: nowrap; }
+.ideas-title { margin-top: -9px; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 0.9rem; text-align: center; color: var(--fx-blue); }
+/* each idea is a column: its photo, then the pieces of yours for it */
+.ideas-photos, .ideas-pieces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* the photos take the height left, so the screen is full like the other phone's */
+.ideas-photos { flex: 1; min-height: 190px; }
+.ideas-photos span { position: relative; border-radius: 14px; overflow: hidden; background: var(--fx-paper-3); }
+.ideas-photos img { width: 100%; height: 100%; object-fit: cover; }
+.ideas-photos svg { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--fx-white); fill: none; stroke: var(--fx-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ideas-wardrobe { display: grid; gap: 1px; padding-top: 10px; border-top: 1px solid var(--fx-line); }
+.ideas-wardrobe strong { font-size: 0.82rem; color: var(--fx-ink); white-space: nowrap; }
+.ideas-wardrobe span { font-size: 0.64rem; color: var(--fx-stone); }
+.ideas-pieces > div { display: grid; gap: 5px; align-content: start; }
+.ideas-pieces span { font-size: 0.64rem; font-weight: 600; color: var(--fx-stone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ideas-pieces ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.ideas-pieces li { aspect-ratio: 1; border-radius: 9px; background: var(--fx-paper-2); display: grid; place-items: center; }
+.piece { width: 82%; height: 82%; fill: var(--g); stroke: var(--fx-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.piece .piece-line { fill: none; stroke-width: 1.4; opacity: 0.55; }
+.ideas-browse { align-self: center; padding-top: 12px; font-size: 0.72rem; font-weight: 600; color: var(--fx-blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The My wardrobe phone: the user's own garments by category, the season
+   filters and the two options; "Build an outfit" picks a top, a bottom and
+   shoes one by one until it's ready to try on (site.js, initWardrobePhone).
+   Without a script or with reduced motion it shows the finished pick. */
+.app-phone--wardrobe .phone-screen { display: flex; flex-direction: column; }
+.app-phone--wardrobe .phone-brand { align-self: center; }
+.wd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wd-head strong { font-size: 1.05rem; color: var(--fx-ink); }
+.wd-head span { font-size: 0.68rem; color: var(--fx-stone); }
+.wd-chips { display: flex; gap: 5px; }
+.wd-chips span { padding: 4px 9px; border: 1px solid var(--fx-line); border-radius: 99px; font-size: 0.62rem; font-weight: 600; white-space: nowrap; color: var(--fx-ink); }
+.wd-chips .is-on { background: var(--fx-ink); border-color: var(--fx-ink); color: var(--fx-white); }
+.wd-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.wd-actions span { padding: 7px 4px; border: 1px solid var(--fx-ink); border-radius: 10px; font-size: 0.68rem; font-weight: 600; text-align: center; color: var(--fx-ink); }
+.wd-actions .is-main { background: linear-gradient(120deg, var(--fx-blue), var(--fx-green-text)); border-color: transparent; color: var(--fx-white); }
+.wd-grid { flex: 1; display: grid; align-content: space-evenly; gap: 8px; }
+.wd-row { display: grid; gap: 4px; }
+.wd-row span { font-size: 0.64rem; font-weight: 600; color: var(--fx-stone); }
+.wd-row ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.wd-row li { position: relative; aspect-ratio: 1; border-radius: 9px; background: var(--fx-paper-2); display: grid; place-items: center; transition: box-shadow 0.25s var(--ease); }
+.wd-row li[data-pick]:not(.is-off) { box-shadow: inset 0 0 0 2px var(--fx-blue); }
+.wd-row li[data-pick]:not(.is-off)::after { content: ""; position: absolute; top: 3px; right: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--fx-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2 5 8.2 9 4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.wd-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--fx-paper-2); }
+.wd-bar span { font-size: 0.64rem; line-height: 1.3; color: var(--fx-ink); }
+.wd-bar b { flex: none; padding: 5px 10px; border-radius: 99px; font-size: 0.64rem; background: var(--fx-line); color: var(--fx-stone); transition: background 0.25s, color 0.25s; }
+.wd-bar b.is-ready { background: var(--fx-blue); color: var(--fx-white); }
+
+/* The app's logo and name at the top of the phone's screen, in the same
+   proportions as the hero's (logo a little taller than the name). The screen
+   is white in both themes, so the name stays ink. */
+.phone-brand { justify-self: center; gap: 7px; margin: 2px 0 4px; isolation: isolate; }
+.phone-brand .logo { width: 25px; height: 31px; }
+.phone-brand .brand-name { font-size: 1.45rem; color: var(--fx-ink); }
 .phone-top { display: flex; justify-content: space-between; align-items: baseline; }
 .phone-top strong { font-size: 1.05rem; }
 .phone-top span, .phone-context, .phone-credit { color: var(--fx-stone); }
@@ -799,11 +930,15 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
    beat. Still with reduced motion. */
 .app-intro { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-start; }
 .app-intro > p { flex: 1 1 260px; min-width: 0; font-size: 1.1rem; max-width: 32em; }
+/* The heading and the rail on one line; the rail drops under it on narrow screens. */
+.app-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; }
+.app-head h2 { flex: 0 1 auto; }
+.app .roman { max-width: 640px; }   /* the five points' rules end with the text, not the page */
 .rail-art { flex: 0 0 auto; width: clamp(200px, 40vw, 270px); height: auto; overflow: hidden; margin-top: -10px; }
 .rail-wire { stroke: var(--muted); stroke-width: 1; fill: none; }
 .rail-ring { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .rail-bar { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
-.rail-hanger { fill: var(--fx-coral); }
+.rail-hanger { fill: url(#hanger-paint); }   /* every hanger: the logo's red to orange */
 .rail-shirt { fill: var(--fx-white); stroke: var(--fx-ink); stroke-width: 1.8; stroke-linejoin: round; }
 .rail-shirt-line { fill: none; stroke: var(--fx-ink); stroke-width: 1.4; stroke-linecap: round; }
 .rail-dress { fill: var(--fx-blush); stroke: var(--fx-red); stroke-width: 1.86; stroke-linejoin: round; }
@@ -849,7 +984,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .moods-wrap > div p { color: var(--muted); }
 .moods-wrap h2 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3.25rem); line-height: 1.02; }
 .app h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); }
-.app h2 em, .how-head h2 em { font-style: italic; }
+.app h2 em, .how-head h2 em { font-style: italic; color: var(--emph); }
 .how-head h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); }
 .eyebrow--muted { color: var(--muted); font-weight: 500; }
 .teasers-band { padding-block: clamp(56px, 7vw, 72px); }
@@ -903,7 +1038,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
   h3 { font-weight: 700; }
 }
 
-/* ---------- Header: the hanger on PEPPI's first P, as on the app's welcome ----------
+/* ---------- Header: the hanger on Peppi's first P (Courgette since 2026-12-30: it still rests on the bowl's lower stroke at these offsets) ----------
    It drops in, catches its hook on the P's lower bar (Bodoni Moda bold, measured:
    0.345em above the baseline, 0.34em from the letter's start) and swings left and
    right without end. It hangs behind the letters, with a second copy of just the
@@ -917,7 +1052,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
   color: var(--emph); transform-origin: 50% 25%;
   animation: hanger-fall 0.65s cubic-bezier(0.42, 0, 1, 1) 0.4s both, hanger-fade 0.195s linear 0.4s both;
 }
-.hanger svg { display: block; width: 100%; height: 100%; fill: currentColor; transform-origin: 50% 25%; animation: hanger-swing 1.8s linear 1.05s infinite; }
+.hanger svg { display: block; width: 100%; height: 100%; fill: url(#hanger-paint); transform-origin: 50% 25%; animation: hanger-swing 1.8s linear 1.05s infinite; }
 .hanger--back { z-index: -1; }
 .hanger--hook { z-index: 1; clip-path: inset(23% 0 70% 0); }   /* just where the hook crosses the bar */
 @keyframes hanger-fall { from { transform: translateY(-4em) rotate(-20deg); } to { transform: none; } }
@@ -1094,7 +1229,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .pick-slot::before { left: 0; background: linear-gradient(90deg, var(--paper-2), transparent); }
 .pick-slot::after { right: 0; background: linear-gradient(-90deg, var(--paper-2), transparent); }
 .pick-pointer { position: absolute; left: 50%; top: 6px; margin-left: -10px; border: 10px solid transparent; border-top: 14px solid var(--emph); z-index: 3; }
-.pick-bubble { position: relative; margin: 18px auto 0; max-width: 440px; background: var(--fx-ink); color: var(--fx-ivory); border: 1px solid var(--line); padding: 14px 18px; text-align: center; font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.25rem; line-height: 1.3; transform-origin: 50% 0; }
+.pick-bubble { position: relative; margin: 18px auto 0; max-width: 440px; background: var(--fx-red); color: var(--fx-ivory); border: 1px solid var(--line); padding: 14px 18px; text-align: center; font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.25rem; line-height: 1.3; transform-origin: 50% 0; }
 .pick-bubble::before { content: ""; position: absolute; top: -10px; left: 50%; margin-left: -10px; border: 10px solid transparent; border-bottom-color: var(--fx-ink); border-top: 0; }
 .pick-bubble small { display: block; font-family: var(--body); font-style: normal; font-weight: 600; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fx-coral); margin-bottom: 4px; }
 .pick-bubble:empty, .pick-bubble.is-empty { visibility: hidden; }
@@ -1126,10 +1261,10 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
    narrower ones; the two lines in proportion (about 1.8 to 1). */
 .film-head { position: absolute; left: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left, 0px), calc((100% - 1280px) / 2 + 16px)); right: 16px; bottom: 15%; max-width: 820px; z-index: 3; }
 .film-eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fx-coral); }
-.film-title { margin-top: 0; font-family: var(--display); font-weight: 500; text-wrap: balance; font-size: clamp(2.5rem, 1.3rem + 4vw, 5.2rem); line-height: 1; letter-spacing: -0.03em; color: var(--fx-ivory); }
-.film-title .script { color: var(--fx-coral); display: inline-block; }
+.film-title { margin-top: 0; font-family: var(--display); font-weight: 500; text-wrap: balance; font-size: clamp(2.5rem, 1.3rem + 4vw, 5.2rem); line-height: 1; letter-spacing: -0.03em; color: var(--fx-cream); }
+.film-title .script { color: var(--fx-apricot); display: inline-block; }
 /* The small line under the headline: Bodoni italic in coral (ivory on phones). */
-.film .film-kicker { margin-top: 0.3em; font-family: var(--display); font-size: clamp(1.4rem, 0.85rem + 2vw, 2.9rem); font-style: italic; font-weight: 500; line-height: 1.15; letter-spacing: 0; color: var(--fx-coral); text-shadow: 0 1px 12px color-mix(in srgb, var(--fx-black) 50%, transparent); }
+.film .film-kicker { margin-top: 0.3em; font-family: var(--display); font-size: clamp(1.4rem, 0.85rem + 2vw, 2.9rem); font-style: italic; font-weight: 500; line-height: 1.15; letter-spacing: 0; color: var(--fx-apricot); text-shadow: 0 1px 12px color-mix(in srgb, var(--fx-black) 50%, transparent); }
 .film .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .film .w > span { display: inline-block; }
 .film-app { position: absolute; z-index: 3; top: 14%; right: 5%; left: auto; width: clamp(180px, 21vw, 250px); padding: 10px; background: var(--fx-ivory); color: var(--fx-ink); box-shadow: 0 30px 60px -20px color-mix(in srgb, var(--fx-black) 70%, transparent); opacity: 0; }
@@ -1149,7 +1284,7 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
   /* On phones the line sits over the brighter part of the photo, where coral
      didn't read: ivory with a soft shadow instead (the owner's report). */
   .film-eyebrow { color: var(--fx-ivory); text-shadow: 0 1px 10px color-mix(in srgb, var(--fx-black) 55%, transparent); }
-  .film .film-kicker { text-shadow: 0 1px 10px color-mix(in srgb, var(--fx-black) 70%, transparent); }   /* coral as on desktop (the owner's choice), a deeper shadow over the photo */
+  .film .film-kicker { text-shadow: 0 1px 10px color-mix(in srgb, var(--fx-black) 70%, transparent); }   /* apricot as on desktop, a deeper shadow over the photo */
   .film-eyebrow-2 { display: block; margin-top: 4px; }   /* its own line on phones */
   /* Square-ish, so more of each photo's width shows and no face is cut
      (site.js places each photo), and shaded from the bottom only: the side
@@ -1174,24 +1309,24 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
 .occ-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .occ-chip { font: 600 0.76rem var(--body); letter-spacing: 0.04em; padding: 8px 12px; min-height: 36px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .occ-chip b { font-weight: 600; color: var(--gold-text); margin-left: 5px; }
-.occ-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.occ-chip[aria-pressed="true"] b { color: var(--fx-coral); }
-.board { --flap-font: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; background: var(--fx-ink); color: var(--fx-ivory); padding: 16px clamp(12px, 2vw, 22px) 18px; font-family: var(--flap-font); }
-.board-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--fx-night-line); padding-bottom: 10px; margin-bottom: 6px; }
-.board-title { font-family: var(--display); font-style: italic; font-size: 1.35rem; color: var(--fx-coral); }
-.board-clock { font-size: 0.9rem; color: var(--fx-ivory-muted); font-variant-numeric: tabular-nums; }
+.occ-chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.occ-chip[aria-pressed="true"] b { color: inherit; }
+.board { --flap-font: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; color: var(--ink); padding: 16px clamp(12px, 2vw, 22px) 18px; font-family: var(--flap-font); background: var(--card); border: 1px solid var(--rule); }
+.board-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 6px; }
+.board-title { font-family: var(--display); font-style: italic; font-size: 1.35rem; color: var(--emph); }
+.board-clock { font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .board table { width: 100%; border-collapse: separate; border-spacing: 0 5px; table-layout: fixed; }
-.board th { text-align: left; font: 600 0.66rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fx-grey); padding: 4px 10px; }
+.board th { text-align: left; font: 600 0.66rem var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 4px 10px; }
 .board th:first-child { width: 86px; }
 .board th.cat { width: 34%; }
 .board th.status { width: 116px; }
-.board td { background: var(--fx-night-2); padding: 9px 10px; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; perspective: 300px; }
-.board td.when { color: var(--fx-coral); font-variant-numeric: tabular-nums; }
-.board td.cat { color: var(--fx-ivory-muted); font-size: 0.78rem; }
+.board td { background: var(--paper-2); padding: 9px 10px; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; perspective: 300px; }
+.board td.when { color: var(--gold-text); font-variant-numeric: tabular-nums; }
+.board td.cat { color: var(--muted); font-size: 0.78rem; }
 .board td.status { font-size: 0.74rem; }
 .board .flap { display: inline-block; transform-origin: 50% 50%; }
-.board td.status .flap { padding: 2px 8px; background: var(--fx-night-3); color: var(--fx-ivory); }
-.board td.status .flap.now { background: var(--fx-coral); color: var(--fx-ink); }
+.board td.status .flap { padding: 2px 8px; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.board td.status .flap.now { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 @media (max-width: 700px) {
   /* Phones: time, occasion and status; the category shows in the buttons above. */
   .board th.cat, .board td.cat { display: none; }
@@ -1214,3 +1349,24 @@ input[type="range"] { width: 100%; accent-color: var(--red); height: 28px; }
   .t-short { display: inline; }
   .m-hide { display: none !important; }
 }
+
+/* the hero's two lines under the title, one per line on wide screens (the owner, 2026-12-31) */
+.hero-lines span { display: block; }
+@media (max-width: 600px) { .hero-lines span { display: inline; } }
+
+/* The virtual try-on phone: your photo + a saved look, then the result turning round (the owner, 2026-12-31) */
+.to-inputs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.to-inputs span { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 7px; padding: 5px; border-radius: 12px; background: var(--fx-paper-2); }
+.to-inputs img { width: 34px; height: 45px; border-radius: 8px; object-fit: cover; }
+.to-inputs i { font-style: normal; font-size: 0.64rem; line-height: 1.25; color: var(--fx-ink); }
+.to-inputs b { font-size: 0.9rem; color: var(--fx-stone); }
+.to-photo { position: relative; flex: 1; min-height: 260px; border-radius: 16px; overflow: hidden; background: var(--fx-paper-3); }
+.to-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease), filter 0.6s; }
+.to-photo img.is-on { opacity: 1; }
+.to-photo.is-making img.is-on { filter: saturate(0.4) brightness(1.05); }
+.to-stage { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,0.92); color: #111; font-size: 0.64rem; line-height: 1.35; }
+.to-views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border-radius: 99px; background: var(--fx-paper-2); }
+.to-views span { padding: 5px 0; border-radius: 99px; text-align: center; font-size: 0.64rem; color: var(--fx-stone); transition: background 0.3s, color 0.3s; }
+.to-views span.is-on { background: var(--fx-blue); color: var(--fx-white); }
+.app-phone--tryon .phone-screen { display: flex; flex-direction: column; }
+.app-phone--tryon .phone-brand { align-self: center; }
