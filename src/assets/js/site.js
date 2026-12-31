@@ -107,39 +107,76 @@
   }
 
   /* ---------- The hero's phones on small screens: a sideways swipe with
-     dots, opening on the middle phone. The dot of the phone nearest the
-     middle is lit; a dot scrolls to its phone. On wide screens the strip doesn't scroll and this does nothing. */
+     dots, opening on the middle phone, and going round: past My wardrobe
+     comes Outfit Ideas and back from Outfit Ideas comes My wardrobe (the
+     owner, 2026-12-31). A copy of each end phone sits at the other end; when
+     a swipe settles on a copy, the strip jumps to the real phone without
+     moving on screen. The copies are hidden on wide screens, where the strip
+     doesn't scroll. */
   function initPhoneSwipe() {
     const strip = $("#hero-phones"), dots = $$("#phones-dots button");
     if (!strip || !dots.length) return;
-    const phones = $$(".app-phone", strip);
-    let frame = 0;
-    const mark = () => {
-      frame = 0;
+    const real = $$(".app-phone", strip);
+    if (real.length < 2) return;
+    const copyOf = (phone) => {
+      const c = phone.cloneNode(true);
+      c.classList.add("is-clone");
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      return c;
+    };
+    const headCopy = copyOf(real[real.length - 1]), tailCopy = copyOf(real[0]);
+    strip.insertBefore(headCopy, real[0]);
+    real[real.length - 1].after(tailCopy);
+    const all = [headCopy, ...real, tailCopy];
+    // The copies show what their phone shows now (the ideas and the wardrobe animate).
+    const refresh = () => {
+      [[headCopy, real[real.length - 1]], [tailCopy, real[0]]].forEach(([c, r]) => {
+        c.innerHTML = r.innerHTML;
+        c.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      });
+    };
+    const scrolls = () => strip.scrollWidth > strip.clientWidth;
+    const leftOf = (p) => p.offsetLeft - (strip.clientWidth - p.offsetWidth) / 2;
+    const nearest = () => {
       const mid = strip.scrollLeft + strip.clientWidth / 2;
       let best = 0, gap = Infinity;
-      phones.forEach((p, i) => {
+      all.forEach((p, i) => {
         const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid);
         if (d < gap) { gap = d; best = i; }
       });
-      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === best)));
+      return best;
     };
-    // Opens on the middle phone, Virtual try-on, with the others peeking in at
-    // the sides (the owner, 2026-12-31), also after a refresh, when the
-    // browser would bring back where the strip was.
-    const centre = (i) => {
-      const p = phones[i];
-      if (p && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = p.offsetLeft - (strip.clientWidth - p.offsetWidth) / 2;
+    const mark = () => {
+      const k = (nearest() - 1 + real.length) % real.length;
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === k)));
+    };
+    // On a copy: to the real phone, in the same place on screen.
+    const settle = () => {
+      const k = nearest();
+      if (k === 0) strip.scrollLeft = leftOf(real[real.length - 1]);
+      else if (k === all.length - 1) strip.scrollLeft = leftOf(real[0]);
       mark();
     };
-    centre(1);
-    window.addEventListener("load", () => centre(1), { once: true });
-    window.addEventListener("pageshow", (e) => { if (e.persisted) centre(1); });
-    strip.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(mark); }, { passive: true });
+    const centre = (i) => { if (scrolls()) strip.scrollLeft = leftOf(real[i]); mark(); };
+    let frame = 0, idle = 0;
+    strip.addEventListener("scroll", () => {
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; mark(); });
+      clearTimeout(idle);
+      idle = setTimeout(settle, 140);   // where scrollend isn't supported
+    }, { passive: true });
+    strip.addEventListener("scrollend", () => { clearTimeout(idle); settle(); });
+    strip.addEventListener("pointerdown", refresh, { passive: true });
+    strip.addEventListener("touchstart", refresh, { passive: true });
     dots.forEach((dot, i) => dot.addEventListener("click", () => {
-      const p = phones[i];
-      strip.scrollTo({ left: p.offsetLeft - (strip.clientWidth - p.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+      refresh();
+      strip.scrollTo({ left: leftOf(real[i]), behavior: reduceMotion ? "auto" : "smooth" });
     }));
+    // Opens on the middle phone, Virtual try-on, also after a refresh.
+    centre(1);
+    window.addEventListener("load", () => { refresh(); centre(1); }, { once: true });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) centre(1); });
+    window.addEventListener("resize", () => { if (scrolls()) strip.scrollLeft = leftOf(all[nearest()]); });
   }
 
   /* ---------- Reveal: content is visible at rest, it only lifts in ---------- */
