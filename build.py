@@ -11,6 +11,7 @@ and is wrapped in src/layout.html. Tokens such as {{garment:dress}} or
 import hashlib
 from html import escape as html_escape
 import json
+import itertools
 import re
 import shutil
 import subprocess
@@ -215,13 +216,24 @@ def shorten(text):
     return SHORT.sub(both, text)
 
 
+# Each logo on a page gets its own gradient, mask and filter names: with one
+# set of ids, every copy drew from the first copy's, and when that one was
+# hidden (the phone bar's logo on desktop) Chrome drew none of them.
+_logo_ids = itertools.count(1)
+
+
+def logo():
+    n = next(_logo_ids)
+    return re.sub(r'(id="|url\(#)pm', rf"\g<1>p{n}m", LOGO)
+
+
 def render(text):
     text = shorten(text)
     text = re.sub(r"\{\{garment:(\w+)\}\}", lambda m: garment(m.group(1)), text)
     text = re.sub(r"\{\{garment-draw:(\w+)\}\}", lambda m: garment(m.group(1), "garment draw"), text)
     text = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m.group(1)), text)
     text = re.sub(r"\{\{piece:(\w+):(#[0-9A-Fa-f]{6})\}\}", lambda m: piece(m.group(1), m.group(2)), text)
-    text = text.replace("{{logo}}", LOGO)
+    text = re.sub(r"\{\{logo\}\}", lambda m: logo(), text)
     text = re.sub(r"\{\{signup:(\w+)\}\}", lambda m: signup(m.group(1)), text)
     text = text.replace("{{play_url}}", PLAY_URL).replace("{{appstore_url}}", APP_STORE_URL)
     text = text.replace("{{year}}", str(date.today().year))

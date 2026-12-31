@@ -106,6 +106,42 @@
     }, 2000);
   }
 
+  /* ---------- The hero's phones on small screens: a sideways swipe with
+     dots, opening on the middle phone. The dot of the phone nearest the
+     middle is lit; a dot scrolls to its phone. On wide screens the strip doesn't scroll and this does nothing. */
+  function initPhoneSwipe() {
+    const strip = $("#hero-phones"), dots = $$("#phones-dots button");
+    if (!strip || !dots.length) return;
+    const phones = $$(".app-phone", strip);
+    let frame = 0;
+    const mark = () => {
+      frame = 0;
+      const mid = strip.scrollLeft + strip.clientWidth / 2;
+      let best = 0, gap = Infinity;
+      phones.forEach((p, i) => {
+        const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid);
+        if (d < gap) { gap = d; best = i; }
+      });
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === best)));
+    };
+    // Opens on the middle phone, Virtual try-on, with the others peeking in at
+    // the sides (the owner, 2026-12-31), also after a refresh, when the
+    // browser would bring back where the strip was.
+    const centre = (i) => {
+      const p = phones[i];
+      if (p && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = p.offsetLeft - (strip.clientWidth - p.offsetWidth) / 2;
+      mark();
+    };
+    centre(1);
+    window.addEventListener("load", () => centre(1), { once: true });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) centre(1); });
+    strip.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(mark); }, { passive: true });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => {
+      const p = phones[i];
+      strip.scrollTo({ left: p.offsetLeft - (strip.clientWidth - p.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+    }));
+  }
+
   /* ---------- Reveal: content is visible at rest, it only lifts in ---------- */
   function initReveal() {
     const items = $$(".reveal");
@@ -971,6 +1007,7 @@
     initIdeas();
     initWardrobePhone();
     initTryOnPhone();
+    initPhoneSwipe();
     initTemps();
     initMore();
     initBoard();
