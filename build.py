@@ -34,6 +34,29 @@ GARMENTS = {
     "handbag": '<path pathLength="1" d="M10 25h40l4 29H6Z"/><path pathLength="1" d="M20 25c0-17 20-17 20 0"/><path pathLength="1" d="M26 34h8"/>',
     "sunglasses": '<circle pathLength="1" cx="17" cy="33" r="11"/><circle pathLength="1" cx="43" cy="33" r="11"/><path pathLength="1" d="M28 31q2-4 4 0"/><path pathLength="1" d="M6 31 2 24"/><path pathLength="1" d="M54 31l4-7"/>',
 }
+# The user's own pieces in the hero's Outfit Ideas phone: flat garments,
+# filled with their colour ({{piece:name:#hex}}), outlined in ink.
+PIECES = {
+    "tee": GARMENTS["tshirt"],
+    "knit": '<path d="M22 8 10 13 5 50h8l4-27v31h26V23l4 27h8L50 13 38 8q-8 6-16 0Z"/><path class="piece-line" d="M17 50h26"/>',
+    "shirt": '<path d="M22 8 10 13 5 50h8l4-27v31h26V23l4 27h8L50 13 38 8q-8 6-16 0Z"/><path class="piece-line" d="M22 8l8 9 8-9M30 17v37"/>',
+    "coat": '<path d="M21 5 10 10 6 52h7l3-26v31h28V26l3 26h7L50 10 39 5l-9 14Z"/><path class="piece-line" d="M21 5l9 14 9-14M30 19v38M16 36h28"/>',
+    "bomber": '<path d="M22 9 11 14 7 44h7l2-20v22h28V24l2 20h7L49 14 38 9q-8 5-16 0Z"/><path class="piece-line" d="M16 42h28M30 12v34"/>',
+    "trousers": GARMENTS["trousers"],
+    "dress": '<path d="M23 5l1 16-13 34q19 4 38 0L36 21l1-16q-7 8-14 0Z"/><path class="piece-line" d="M24 21q6 3 12 0"/>',
+    "handbag": GARMENTS["handbag"],
+    "loafer": '<path d="M5 41q0-7 8-7 10 0 18-6 8-2 14 2 9 4 9 12v3H5Z"/><path class="piece-line" d="M5 45h49M24 31q5 4 10 0"/>',
+    "boot": '<path d="M20 6h16v27q0 4 6 6 12 3 12 10v5H18Z"/><path class="piece-line" d="M18 50h38"/>',
+    "sneaker": '<path d="M5 42q0-8 8-8 6 0 12-6l6 3q6 4 14 5 10 1 10 8v4H5Z"/><path class="piece-line" d="M5 46h50M24 32l4 3M29 30l3 3"/>',
+}
+PIECE_NAMES = {"tee": "T-shirt", "knit": "Knit", "shirt": "Shirt", "coat": "Coat", "bomber": "Jacket", "trousers": "Trousers",
+               "dress": "Dress", "handbag": "Handbag", "loafer": "Loafers", "boot": "Boots", "sneaker": "Sneakers"}
+
+
+def piece(name, colour):
+    return f'<svg class="piece" viewBox="0 0 60 60" style="--g:{colour}" aria-hidden="true">{PIECES[name]}</svg>'
+
+
 GARMENT_NAMES = {"tshirt": "T-shirt", "dress": "Dress", "trousers": "Trousers", "heel": "Stiletto pump", "handbag": "Handbag", "sunglasses": "Sunglasses"}
 
 # Line icons, 24 x 24, stroked with currentColor by the stylesheet.
@@ -88,20 +111,17 @@ def signup(where):
             f'<a href="privacy.html#signup">Privacy</a></p></form>')
 
 
-# The logo (the app icon): six garments on a rounded tile, the dress as the
-# accent. Its colors come from the stylesheet (.logo), so it can be inverted.
-LOGO_CELLS = [
-    ("line", '<path d="M22 8 9 14 4 27l9 3 1 24h32l1-24 9-3-5-13-13-6q-8 9-16 0Z"/>'),
-    ("accent", '<path d="M23 5l1 16-13 34q19 4 38 0L36 21l1-16"/>'),
-    ("line", '<path d="M15 6h30l4 49H35l-5-33-5 33H11Z"/>'),
-    ("line", '<path d="M3 49q1-8 12-8 12 0 21-11l9-6q8-2 8 7v6l-2 20h-3l-1-14q-16 4-31 10H7q-5 0-4-4Z"/>'),
-    ("line", '<path d="M10 25h40l4 29H6Z"/><path d="M20 25c0-17 20-17 20 0"/>'),
-    ("line", '<circle cx="17" cy="33" r="11"/><circle cx="43" cy="33" r="11"/><path d="M28 31q2-4 4 0"/>'),
-]
-LOGO = ('<svg class="logo" viewBox="0 0 240 240" aria-hidden="true"><rect class="logo-tile" width="240" height="240" rx="52"/>'
-        + "".join(f'<g class="logo-{kind}" transform="translate({10 + 74 * (i % 3)} {36 + 90 * (i // 3)}) scale(1.2)">{paths}</g>'
-                  for i, (kind, paths) in enumerate(LOGO_CELLS))
-        + "</svg>")
+# The logo (2026-12-30, the new look): a rounded triangle of three folded
+# ribbons in the rainbow from the owner's picture (blue to green, purple to
+# teal, magenta to orange), with a triangle of space at its heart. The magenta-to-orange ribbon
+# runs on down past the triangle as a stem, so the whole mark reads as a P. Drawn by
+# geometry: each ribbon runs along one side and wraps the next corner; a soft
+# shadow marks the folds. All three corners and the opening are rounded (a
+# mask, so the seams stay crisp) and a soft shadow lies under it, as in the
+# picture. Fixed colours, the same on paper and on ink.
+LOGO = ('<svg class="logo" viewBox="4 2 100 126" aria-hidden="true">'
+        '<defs><linearGradient id="pm0" gradientUnits="userSpaceOnUse" x1="56.1" y1="50.0" x2="14.0" y2="8.0"><stop offset="0.00" stop-color="#2F6FE8"/><stop offset="0.42" stop-color="#4E8BF0"/><stop offset="0.85" stop-color="#B28AF2"/></linearGradient><linearGradient id="pm1" gradientUnits="userSpaceOnUse" x1="22.5" y1="27.3" x2="22.5" y2="114.0"><stop offset="0" stop-color="#C43FD0"/><stop offset="0.45" stop-color="#E8283D"/><stop offset="0.9" stop-color="#F7931E"/></linearGradient><linearGradient id="pm2" gradientUnits="userSpaceOnUse" x1="31.0" y1="63.5" x2="92.0" y2="50.0"><stop offset="0.00" stop-color="#9B3FE6"/><stop offset="0.28" stop-color="#2F78EA"/><stop offset="0.57" stop-color="#18BFA0"/><stop offset="0.85" stop-color="#2CC84A"/></linearGradient><filter id="pm-fold" filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="200"><feDropShadow dx="0" dy="0.6" stdDeviation="1.4" flood-color="#1a1030" flood-opacity="0.22"/></filter><radialGradient id="pm-floor"><stop offset="0" stop-color="#1a1030" stop-opacity="0.38"/><stop offset="0.6" stop-color="#1a1030" stop-opacity="0.12"/><stop offset="1" stop-color="#1a1030" stop-opacity="0"/></radialGradient><mask id="pm-shape" maskUnits="userSpaceOnUse" x="-10" y="-10" width="130" height="200"><path d="M66.7 50.0L26.0 28.1L26.0 71.9Z" fill="#fff" stroke="#fff" stroke-width="24.0" stroke-linejoin="round"/><rect x="14" y="60" width="17.0" height="54.0" rx="7.0" fill="#fff"/><path d="M47.7 50.0L35.0 43.2L35.0 56.8Z" fill="#000" stroke="#000" stroke-width="8" stroke-linejoin="round"/></mask></defs><ellipse class="logo-floor" cx="40" cy="121.0" rx="30" ry="3.4" fill="url(#pm-floor)"/><g mask="url(#pm-shape)"><g filter="url(#pm-fold)"><path d="M74.1 40.3L14.0 8.0L14.0 27.3L56.1 50.0Z" fill="url(#pm0)"/></g><g filter="url(#pm-fold)"><path d="M14.0 27.3L14.0 114.0L31.0 114.0L31.0 82.8L31.0 36.5Z" fill="url(#pm1)"/></g><g filter="url(#pm-fold)"><path d="M31.0 82.8L92.0 50.0L74.1 40.3L31.0 63.5Z" fill="url(#pm2)"/></g></g>'
+        '</svg>')
 
 # The home page's outfit photos (free Unsplash photos, full length),
 # credited in the footer of the pages that show them.
@@ -148,14 +168,15 @@ def credits_html():
     names = ", ".join(links[:-1]) + " and " + links[-1]
     return ('<details class="credits"><summary>Photo credits</summary>'
             f'<p>Outfit photos by {names} on <a href="https://unsplash.com">Unsplash</a>.</p>'
-            '<p>Some pictures on this website were generated with AI, including the short films on the home page '
-            'and the Alternative &amp; Expressive looks. The people in them aren\'t real, and the settings aren\'t '
+            '<p>Some pictures on this website were generated with AI, including '
+            'the Alternative &amp; Expressive looks. The people in them aren\'t real, and the settings aren\'t '
             'real events or places.</p>'
             '<p>The people shown in photos on this website and in the Peppi app are not affiliated with Peppi '
             'and do not endorse it. Their photos are used only to show examples of outfits.</p></details>')
 
 
 NAV = [
+    ("home", "index.html", "Home"),   # the bar has no logo, so Home leads back (2026-12-30)
     ("how", "index.html#how", "How it works"),
     ("ideas", "outfit-ideas.html", "Outfit ideas"),
     ("dna", "style-dna.html", "Style DNA"),
@@ -172,7 +193,7 @@ def garment(name, cls="garment"):
 
 
 def icon(name):
-    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+    return f'<svg class="icon-{name}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
 # Shorter text on phones (the owner, 2026-11-21: people found the mobile
@@ -199,6 +220,7 @@ def render(text):
     text = re.sub(r"\{\{garment:(\w+)\}\}", lambda m: garment(m.group(1)), text)
     text = re.sub(r"\{\{garment-draw:(\w+)\}\}", lambda m: garment(m.group(1), "garment draw"), text)
     text = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: icon(m.group(1)), text)
+    text = re.sub(r"\{\{piece:(\w+):(#[0-9A-Fa-f]{6})\}\}", lambda m: piece(m.group(1), m.group(2)), text)
     text = text.replace("{{logo}}", LOGO)
     text = re.sub(r"\{\{signup:(\w+)\}\}", lambda m: signup(m.group(1)), text)
     text = text.replace("{{play_url}}", PLAY_URL).replace("{{appstore_url}}", APP_STORE_URL)

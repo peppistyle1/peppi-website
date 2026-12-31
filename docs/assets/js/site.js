@@ -26,6 +26,86 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
+  /* ---------- Light or dark: follows the device until the visitor picks one,
+     then remembers the pick on this device (localStorage, no cookie) ---------- */
+  function initTheme() {
+    const button = $(".theme-btn");
+    if (!button) return;
+    const root = document.documentElement;
+    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+    const current = () => root.dataset.theme || (dark.matches ? "dark" : "light");
+    const label = () => button.setAttribute("aria-label", current() === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    label();
+    dark.addEventListener("change", label);
+    button.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("peppi-theme", next); } catch (e) { /* private mode: this visit only */ }
+      label();
+    });
+  }
+
+  /* ---------- The Outfit Ideas phone: a new pair of ideas every 12 s, as
+     the app brings at each launch; with reduced motion it stays on the first ---------- */
+  function initIdeas() {
+    const sets = $$("#ideas .ideas-set");
+    if (sets.length < 2 || reduceMotion) return;
+    let at = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      sets[at].classList.remove("is-on");
+      at = (at + 1) % sets.length;
+      sets[at].classList.add("is-on");
+    }, 12000);
+  }
+
+  /* ---------- The My wardrobe phone: "Build an outfit" picks a top, a
+     bottom and shoes one by one, then it's ready to try on; again every 12 s.
+     The words are the app's. With reduced motion it shows the finished pick ---------- */
+  function initWardrobePhone() {
+    const grid = $("#wd-grid"), status = $("#wd-status"), button = $("#wd-try");
+    if (!grid || !status || !button || reduceMotion) return;
+    const picks = $$("li[data-pick]", grid).sort((a, b) => a.dataset.pick - b.dataset.pick);
+    const lines = ["Tap a top and a bottom, or a dress, then shoes.", "Still to choose: a bottom, shoes", "Still to choose: shoes", "Ready to try on."];
+    const show = (n) => {
+      picks.forEach((li, i) => li.classList.toggle("is-off", i >= n));
+      status.textContent = lines[n];
+      button.classList.toggle("is-ready", n === picks.length);
+    };
+    let n = 0;
+    show(0);
+    setInterval(() => {
+      if (document.hidden) return;
+      n = n >= picks.length + 3 ? 0 : n + 1;   // three picks, then the finished outfit rests a while
+      show(Math.min(n, picks.length));
+    }, 1500);
+  }
+
+  /* ---------- The virtual try-on phone: the app's three steps on your
+     photo, then the finished try-on turns Front, Left, Back, Right and
+     back to Front. With reduced motion it rests on the front view ---------- */
+  function initTryOnPhone() {
+    const photo = $("#to-photo"), stage = $("#to-stage"), views = $$("#to-views span");
+    if (!photo || !stage || reduceMotion) return;
+    const imgs = $$("img", photo);
+    const steps = ["Step 1 of 3: getting your photo and the look ready…", "Step 2 of 3: dressing you in the look…", "Step 3 of 3: checking it really looks like you…"];
+    const show = (n) => {   // 0-2: making it on your photo; 3-6: the four sides
+      const making = n < 3, side = making ? 0 : n - 3;
+      imgs.forEach((img, i) => img.classList.toggle("is-on", making ? i === 0 : i === side + 1));
+      photo.classList.toggle("is-making", making);
+      stage.textContent = making ? steps[n] : "Your try-on is ready.";
+      stage.hidden = !making && side > 0;
+      views.forEach((v, i) => v.classList.toggle("is-on", !making && i === side));
+    };
+    let n = 0;
+    show(0);
+    setInterval(() => {
+      if (document.hidden) return;
+      n = n >= 7 ? 0 : n + 1;
+      show(n === 7 ? 3 : n);   // after Right, the front view once more, then again
+    }, 2000);
+  }
+
   /* ---------- Reveal: content is visible at rest, it only lifts in ---------- */
   function initReveal() {
     const items = $$(".reveal");
@@ -494,7 +574,7 @@
     }
     function phoneCycle() {
       clearInterval(phoneTimer);
-      if (playing && phone.track) phoneTimer = setInterval(() => { if (!document.hidden && phoneAt < 2) phoneShow(phoneAt + 1); }, 2000);
+      if (playing && phone.track) phoneTimer = setInterval(() => { if (!document.hidden && phoneAt < 2) phoneShow(phoneAt + 1); }, 4500);
     }
 
     function setPlaying(on) {
@@ -502,7 +582,7 @@
       toggle.textContent = on ? "Pause" : "Play";
       toggle.setAttribute("aria-label", on ? "Pause the rotating outfits" : "Play the rotating outfits");
       clearInterval(timer);
-      if (on) timer = setInterval(() => { if (!document.hidden) show((current + 1) % sets.length); }, 6000);
+      if (on) timer = setInterval(() => { if (!document.hidden) show((current + 1) % sets.length); }, 13500);
       phoneCycle();
     }
     setPlaying(playing);
@@ -1120,6 +1200,10 @@
   document.addEventListener("DOMContentLoaded", () => {
     initSignup();
     initHeader();
+    initTheme();
+    initIdeas();
+    initWardrobePhone();
+    initTryOnPhone();
     initTemps();
     initMore();
     initFilm();

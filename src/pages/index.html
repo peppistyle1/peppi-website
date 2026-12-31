@@ -1,43 +1,108 @@
-<!--{"title": "Peppi: AI fashion stylist with outfit ideas for any occasion", "description": "Peppi, the AI fashion stylist: tell it where you're going and get three complete outfits matched to the weather, from smart casual to quiet luxury.", "nav": "", "credits": true, "keywords": ["AI stylist", "AI personal stylist", "outfit ideas", "what to wear", "outfit planner", "outfit generator", "outfit app", "fashion app", "personal stylist app", "style app", "outfit inspiration", "outfit recommendations", "outfits for the weather", "occasion outfits", "what to wear today", "fashion advice", "digital wardrobe", "virtual try-on", "Style DNA", "men's outfits", "women's outfits", "AI fashion stylist", "AI outfit generator", "outfit ideas for men", "outfit ideas for women", "style inspiration"]}-->
-    <!-- The film: one of three short stories in four photos made with AI (site.js, initFilm; Motion): a couple
-         before a wedding, a man before a dinner date, a woman before a wedding. Each visit shows a different one.
-         Without a script it rests on the couple's last photo with the headline. -->
-    <section class="masthead masthead--film">
-      <div class="film" id="film">
-        <img class="film-frame" data-k="doubt" sizes="100vw" width="1600" height="893" alt="" decoding="async">
-        <img class="film-frame" data-k="sigh" sizes="100vw" width="1600" height="893" alt="" decoding="async">
-        <img class="film-frame" data-k="phone" sizes="100vw" width="1600" height="893" alt="" decoding="async">
-        <img class="film-frame is-rest" data-k="ready" sizes="100vw" width="1600" height="893" alt="" decoding="async">
-        <noscript><img class="film-frame is-rest" src="assets/img/film/couple/ready-1600.jpg" srcset="assets/img/film/couple/ready-900.jpg 900w, assets/img/film/couple/ready-1600.jpg 1600w" sizes="100vw" width="1600" height="893" alt=""></noscript>
-        <div class="film-shade" aria-hidden="true"></div>
-        <div class="film-ticks" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-        <div class="film-time" aria-hidden="true"></div>
-        <div class="film-app" aria-hidden="true">
-          <div class="film-app-bar"><span class="film-app-occ"></span><span class="film-app-temp"></span></div>
-          <div class="film-app-row">
-            <figure><img alt="" class="film-app-classic" data-k="classic"><svg class="film-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.6C1.6 8.2 3.6 4.8 7 4.8c2 0 3.3 1.1 5 2.9 1.7-1.8 3-2.9 5-2.9 3.4 0 5.4 3.4 4 6.6C19 15.7 12 20 12 20z"/></svg><figcaption>Classic</figcaption></figure>
-            <figure><img alt="" data-k="bold"><figcaption>Bold</figcaption></figure>
-            <figure><img alt="" data-k="relaxed"><figcaption>Relaxed</figcaption></figure>
-          </div>
-        </div>
-        <div class="film-head">
-          <!-- The headline (the owner's choice, 2026-12-07): one large line and a smaller italic one under it, on screen from the first second; the film's subtitles change just above it.
-               The page's h1 is the plain description search engines read, for screen readers only. -->
-          <h1 class="sr-only">Peppi, the AI stylist and outfit planner app: outfit ideas for every occasion, from your own wardrobe too</h1>
-          <p class="film-sub" aria-hidden="true"></p>
-          <p class="film-title"><span class="w"><span>Your</span></span> <span class="w"><span>best</span></span> <span class="w"><span>look.</span></span></p>
-          <p class="film-kicker">Straight from your own wardrobe.</p>
-        </div>
-        <button type="button" class="film-replay" id="film-replay" hidden>Replay</button>
-      </div>
+<!--{"title": "Peppi: AI fashion stylist with outfit ideas for any occasion", "description": "Peppi, the AI fashion stylist: tell it where you're going and get three complete outfits matched to the weather, from smart casual to quiet luxury.", "nav": "home", "body_class": "home", "credits": true, "keywords": ["AI stylist", "AI personal stylist", "outfit ideas", "what to wear", "outfit planner", "outfit generator", "outfit app", "fashion app", "personal stylist app", "style app", "outfit inspiration", "outfit recommendations", "outfits for the weather", "occasion outfits", "what to wear today", "fashion advice", "digital wardrobe", "virtual try-on", "Style DNA", "men's outfits", "women's outfits", "AI fashion stylist", "AI outfit generator", "outfit ideas for men", "outfit ideas for women", "style inspiration"]}-->
+    <!-- The hero (2026-12-30, the owner's choice): the headline and the app's phone, which turns through
+         the same occasion as the three outfits below (site.js, initLooks). It replaced the photo film. -->
+    <section class="masthead masthead--phone">
       <div class="wrap">
-        <div class="masthead-foot">
-          <p>[[Stop staring at a full closet with nothing to wear. Tell Peppi where you're going, when, and how dressed up you want to be: it checks the weather where you'll be and gives you three complete outfits in seconds, each with an example photo, right on your phone. Then find similar pieces in your own closet.||Tell Peppi where you're going. Get three complete outfits in seconds, matched to the weather.]]</p>
-          <details class="m-hide more" open>
-            <summary>More great values</summary>
-            <p>Every look you save teaches your <a href="style-dna.html">Style DNA</a> what you love. Your taste isn't fixed, and neither is your Style DNA: Peppi keeps learning your style as you change, so each new outfit is more you, <em>as you are now</em>. And with <a href="try-on.html">virtual try-on</a>, you see a look on your own photo, all the way around, before you get dressed.</p>
-          </details>
-        </div>
+      <div class="hero-text">
+        <div class="brand brand--hero">{{logo}}<span class="brand-name">Peppi</span></div>
+        <h1 class="sr-only">Peppi, the AI stylist and outfit planner app: outfit ideas for every occasion, from your own wardrobe too</h1>
+        <p class="hero-title" aria-hidden="true">Your best look. <em>Straight from your own wardrobe.</em></p>
+        <p class="hero-lines"><span>Outfit Ideas for every occasion, matched to the weather.</span> <span>Try each look on your own photo, then build it from your wardrobe.</span></p>
+      </div>
+      <div class="hero-phones">
+        <figure class="app-phone app-phone--ideas">
+          <div class="phone" role="img" aria-label="The Peppi app's Outfit Ideas: two outfit ideas for later today, with pieces from your own wardrobe for each">
+            <div class="phone-screen" aria-hidden="true">
+              <span class="phone-notch"></span>
+              <div class="brand phone-brand">{{logo}}<span class="brand-name"><span class="hang" aria-hidden="true"><span class="hanger hanger--back"><svg viewBox="0 0 24 24"><path d="M21.6 18.2 13 11.75v-.91c1.65-.49 2.8-2.17 2.43-4.05-.26-1.31-1.3-2.4-2.61-2.7C10.54 3.57 8.5 5.3 8.5 7.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .84-.69 1.52-1.53 1.5-.54-.01-.97.45-.97.99v1.76L2.4 18.2c-.77.58-.36 1.8.6 1.8h18c.96 0 1.37-1.22.6-1.8zM6 18l6-4.5 6 4.5H6z"/></svg></span><span class="hanger hanger--hook"><svg viewBox="0 0 24 24"><path d="M21.6 18.2 13 11.75v-.91c1.65-.49 2.8-2.17 2.43-4.05-.26-1.31-1.3-2.4-2.61-2.7C10.54 3.57 8.5 5.3 8.5 7.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .84-.69 1.52-1.53 1.5-.54-.01-.97.45-.97.99v1.76L2.4 18.2c-.77.58-.36 1.8.6 1.8h18c.96 0 1.37-1.22.6-1.8zM6 18l6-4.5 6 4.5H6z"/></svg></span></span>Peppi</span></div>
+              <div class="ideas-screen" id="ideas">
+              <div class="ideas-set is-on">
+                <p class="ideas-occ">Brunch / Date Night</p>
+                <p class="ideas-title">Outfit Ideas</p>
+                <div class="ideas-photos">
+                  <span><img src="assets/img/looks/s18-classic.jpg" alt="" width="600" height="900"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+                  <span><img src="assets/img/looks/s10-classic.jpg" alt="" width="600" height="900"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+                </div>
+                <p class="ideas-wardrobe"><strong>From your wardrobe</strong><span>Pieces of yours for each idea</span></p>
+                <div class="ideas-pieces">
+                  <div><span>For Brunch</span><ul><li>{{piece:coat:#7A7A45}}</li><li>{{piece:trousers:#283A5E}}</li><li>{{piece:handbag:#C8322F}}</li></ul></div>
+                  <div><span>For Date Night</span><ul><li>{{piece:shirt:#1E1E1E}}</li><li>{{piece:trousers:#2B2B2B}}</li><li>{{piece:loafer:#7A4A2A}}</li></ul></div>
+                </div>
+              </div>
+              <div class="ideas-set">
+                <p class="ideas-occ">Office / Dinner</p>
+                <p class="ideas-title">Outfit Ideas</p>
+                <div class="ideas-photos">
+                  <span><img src="assets/img/looks/s12-classic.jpg" alt="" width="600" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+                  <span><img src="assets/img/looks/s5-classic.jpg" alt="" width="600" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+                </div>
+                <p class="ideas-wardrobe"><strong>From your wardrobe</strong><span>Pieces of yours for each idea</span></p>
+                <div class="ideas-pieces">
+                  <div><span>For Office</span><ul><li>{{piece:knit:#222222}}</li><li>{{piece:trousers:#2E2E2E}}</li><li>{{piece:loafer:#1A1A1A}}</li></ul></div>
+                  <div><span>For Dinner</span><ul><li>{{piece:coat:#C19A6B}}</li><li>{{piece:knit:#8E8E8E}}</li><li>{{piece:boot:#6B4226}}</li></ul></div>
+                </div>
+              </div>
+              <div class="ideas-set">
+                <p class="ideas-occ">City Day / Concert</p>
+                <p class="ideas-title">Outfit Ideas</p>
+                <div class="ideas-photos">
+                  <span><img src="assets/img/looks/s4-classic.jpg" alt="" width="600" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+                  <span><img src="assets/img/looks/s19-relaxed.jpg" alt="" width="600" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+                </div>
+                <p class="ideas-wardrobe"><strong>From your wardrobe</strong><span>Pieces of yours for each idea</span></p>
+                <div class="ideas-pieces">
+                  <div><span>For City Day</span><ul><li>{{piece:coat:#CDBE9F}}</li><li>{{piece:dress:#2A3557}}</li><li>{{piece:boot:#1C1C1C}}</li></ul></div>
+                  <div><span>For Concert</span><ul><li>{{piece:bomber:#B98A5A}}</li><li>{{piece:tee:#FFFFFF}}</li><li>{{piece:sneaker:#F2F2F2}}</li></ul></div>
+                </div>
+              </div>
+              </div>
+              <span class="ideas-browse">Browse all occasions</span>
+            </div>
+          </div>
+        </figure>
+        <figure class="app-phone app-phone--tryon">
+          <div class="phone" role="img" aria-label="The Peppi app's virtual try-on: your photo and a saved look become you wearing it, seen from the front, left, back and right">
+            <div class="phone-screen" aria-hidden="true">
+              <span class="phone-notch"></span>
+              <div class="brand phone-brand">{{logo}}<span class="brand-name"><span class="hang" aria-hidden="true"><span class="hanger hanger--back"><svg viewBox="0 0 24 24"><path d="M21.6 18.2 13 11.75v-.91c1.65-.49 2.8-2.17 2.43-4.05-.26-1.31-1.3-2.4-2.61-2.7C10.54 3.57 8.5 5.3 8.5 7.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .84-.69 1.52-1.53 1.5-.54-.01-.97.45-.97.99v1.76L2.4 18.2c-.77.58-.36 1.8.6 1.8h18c.96 0 1.37-1.22.6-1.8zM6 18l6-4.5 6 4.5H6z"/></svg></span><span class="hanger hanger--hook"><svg viewBox="0 0 24 24"><path d="M21.6 18.2 13 11.75v-.91c1.65-.49 2.8-2.17 2.43-4.05-.26-1.31-1.3-2.4-2.61-2.7C10.54 3.57 8.5 5.3 8.5 7.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .84-.69 1.52-1.53 1.5-.54-.01-.97.45-.97.99v1.76L2.4 18.2c-.77.58-.36 1.8.6 1.8h18c.96 0 1.37-1.22.6-1.8zM6 18l6-4.5 6 4.5H6z"/></svg></span></span>Peppi</span></div>
+              <div class="phone-top"><strong>Virtual try-on</strong><span>360°</span></div>
+              <div class="to-inputs">
+                <span><img src="assets/img/tryon/photo.jpg" alt="" width="600" height="800"><i>Your photo</i></span>
+                <b>+</b>
+                <span><img src="assets/img/tryon/look.jpg" alt="" width="600" height="800"><i>A saved look</i></span>
+              </div>
+              <div class="to-photo" id="to-photo">
+                <img data-view="" src="assets/img/tryon/photo.jpg" alt="" width="600" height="800">
+                <img class="is-on" data-view="Front" src="assets/img/tryon/front.jpg" alt="" width="600" height="800" fetchpriority="high">
+                <img data-view="Left" src="assets/img/tryon/left.jpg" alt="" width="600" height="800" loading="lazy">
+                <img data-view="Back" src="assets/img/tryon/back.jpg" alt="" width="600" height="800" loading="lazy">
+                <img data-view="Right" src="assets/img/tryon/right.jpg" alt="" width="600" height="800" loading="lazy">
+                <span class="to-stage" id="to-stage">Your try-on is ready.</span>
+              </div>
+              <div class="to-views" id="to-views"><span class="is-on">Front</span><span>Left</span><span>Back</span><span>Right</span></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="app-phone app-phone--wardrobe">
+          <div class="phone" role="img" aria-label="The Peppi app's My wardrobe: your own garments by category, with Add a garment and Build an outfit">
+            <div class="phone-screen" aria-hidden="true">
+              <span class="phone-notch"></span>
+              <div class="brand phone-brand">{{logo}}<span class="brand-name"><span class="hang" aria-hidden="true"><span class="hanger hanger--back"><svg viewBox="0 0 24 24"><path d="M21.6 18.2 13 11.75v-.91c1.65-.49 2.8-2.17 2.43-4.05-.26-1.31-1.3-2.4-2.61-2.7C10.54 3.57 8.5 5.3 8.5 7.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .84-.69 1.52-1.53 1.5-.54-.01-.97.45-.97.99v1.76L2.4 18.2c-.77.58-.36 1.8.6 1.8h18c.96 0 1.37-1.22.6-1.8zM6 18l6-4.5 6 4.5H6z"/></svg></span><span class="hanger hanger--hook"><svg viewBox="0 0 24 24"><path d="M21.6 18.2 13 11.75v-.91c1.65-.49 2.8-2.17 2.43-4.05-.26-1.31-1.3-2.4-2.61-2.7C10.54 3.57 8.5 5.3 8.5 7.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .84-.69 1.52-1.53 1.5-.54-.01-.97.45-.97.99v1.76L2.4 18.2c-.77.58-.36 1.8.6 1.8h18c.96 0 1.37-1.22.6-1.8zM6 18l6-4.5 6 4.5H6z"/></svg></span></span>Peppi</span></div>
+              <div class="wd-head"><strong>My wardrobe</strong><span>12 of 40 garments</span></div>
+              <div class="wd-chips"><span class="is-on">All</span><span>Spring &amp; Summer</span><span>Fall &amp; Winter</span></div>
+              <div class="wd-actions"><span>Add a garment</span><span class="is-main">Build an outfit</span></div>
+              <div class="wd-grid" id="wd-grid">
+                <div class="wd-row"><span>Tops</span><ul><li data-pick="1">{{piece:shirt:#1E1E1E}}</li><li>{{piece:tee:#FFFFFF}}</li><li>{{piece:knit:#8E8E8E}}</li><li>{{piece:shirt:#9DB8D9}}</li></ul></div>
+                <div class="wd-row"><span>Bottoms</span><ul><li>{{piece:trousers:#283A5E}}</li><li data-pick="2">{{piece:trousers:#2B2B2B}}</li><li>{{piece:trousers:#C9B38A}}</li><li>{{piece:trousers:#7FA6CC}}</li></ul></div>
+                <div class="wd-row"><span>Outerwear</span><ul><li>{{piece:coat:#C19A6B}}</li><li>{{piece:bomber:#B98A5A}}</li><li>{{piece:coat:#7A7A45}}</li><li>{{piece:bomber:#2E3B2F}}</li></ul></div>
+                <div class="wd-row"><span>Shoes</span><ul><li data-pick="3">{{piece:loafer:#7A4A2A}}</li><li>{{piece:sneaker:#F2F2F2}}</li><li>{{piece:boot:#6B4226}}</li><li>{{piece:loafer:#1A1A1A}}</li></ul></div>
+              </div>
+              <div class="wd-bar"><span id="wd-status">Ready to try on.</span><b id="wd-try" class="is-ready">Try it on</b></div>
+            </div>
+          </div>
+        </figure>
+        <p class="m-hide app-note hero-note">Example screens. Outfit Ideas brings two ideas for what you're likely dressing for later today, with pieces of yours for each; virtual try-on puts a saved look on your own photo and turns it all the way round; My wardrobe holds your own clothes and puts them together into an outfit to try on. The try-on shows a person who agreed to be shown.</p>
+      </div>
       </div>
     </section>
 
@@ -85,9 +150,8 @@
       <div class="wrap">
         <div class="app-text">
           <span class="eyebrow">The app</span>
-          <h2 id="app-title">Three outfits, <em>one tap away.</em></h2>
-          <div class="app-intro">
-            <p>[[Peppi lives on your phone. Answer three quick questions, swipe through three outfits, and save the ones you love. Every save teaches your Style DNA a little more.||Answer three questions, swipe through three outfits, save the ones you love.]]</p>
+          <div class="app-head">
+            <h2 id="app-title">Three outfits, <em>one tap away.</em></h2>
             <!-- The rail from the app's Saved looks: it comes down on its wires and the hangers swing. -->
             <svg class="rail-art" viewBox="0 0 220 130" aria-hidden="true" focusable="false">
               <g class="rail-rig">
@@ -100,6 +164,9 @@
               </g>
             </svg>
           </div>
+          <div class="app-intro">
+            <p>[[Peppi lives on your phone. Answer three quick questions, swipe through three outfits, and save the ones you love. Every save teaches your Style DNA a little more.||Answer three questions, swipe through three outfits, save the ones you love.]]</p>
+          </div>
           <ul class="roman">
             <li><i>i.</i><span>Three complete outfits in seconds</span></li>
             <li><i>ii.</i><span>The weather where you'll be, already factored in</span></li>
@@ -110,29 +177,14 @@
           <p class="app-soon">Coming soon to Google Play, and later on the App Store.</p>
           {{signup:home}}
         </div>
-        <figure class="app-phone">
-          <div class="phone" role="img" aria-label="The Peppi app showing an outfit">
-            <div class="phone-screen" aria-hidden="true">
-              <span class="phone-notch"></span>
-              <div class="phone-top"><strong>Your outfit</strong><span id="phone-count">1 / 3</span></div>
-              <span class="phone-context" id="phone-context">Wedding guest · Evening · 13°C · Formality 8 · Dressy</span>
-              <div class="phone-photo"><div class="phone-track" id="phone-track"><img src="assets/img/looks/s1-classic.jpg" alt="" width="600" height="900" loading="lazy"><img src="assets/img/looks/s1-bold.jpg" alt="" width="600" height="900" loading="lazy"><img src="assets/img/looks/s1-relaxed.jpg" alt="" width="600" height="900" loading="lazy"></div></div>
-              <span class="phone-credit">Photo by <u id="phone-credit">McFollis</u> on <u>Unsplash</u></span>
-              <div class="phone-name"><strong id="phone-look">Classic</strong><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
-              <span class="phone-caption" id="phone-caption">Navy pleated sheath dress, black pointed pumps, a gold bracelet.</span>
-              <div class="phone-dots" id="phone-dots"><span class="is-on"></span><span></span><span></span></div>
-            </div>
-          </div>
-          <figcaption class="m-hide app-note">Example screen. In the app you swipe between the three outfits, virtual try-on shows a look on your own full-body photo, and My wardrobe builds outfits from the clothes you own.</figcaption>
-        </figure>
       </div>
     </section>
 
     <section class="band band--night" id="how">
       <div class="wrap">
         <div class="how-head">
-          <h2>Three questions.<br>Three outfits.</h2>
-          <p class="m-hide">No more standing in front of the wardrobe. Tell Peppi the occasion, the day and how dressy you want to be: in seconds you get three complete looks, matched to the weather where you'll be.</p>
+          <h2>Three questions,<br>three outfits.</h2>
+          <p class="m-hide">Tell Peppi the occasion, the day and how dressy you want to be, and in seconds you get three complete looks for the weather where you'll be.</p>
         </div>
         <ol class="how-steps">
           <li><i>i.</i><h3>Choose your occasion</h3><p>[[<a href="#occasions">40 occasions</a>, from a job interview to a wedding, a graduation, a funeral or a masquerade ball.||<a href="#occasions">40 occasions</a>, from interviews to masquerades.]]</p></li>
@@ -168,7 +220,7 @@
           <span class="eyebrow">40 occasions</span>
           <h2 id="occasions-title">Dressed for the whole <em>calendar.</em></h2>
           <p>[[From the office to the festival field. Alternative &amp; Expressive covers experimental, theatrical and fantasy looks, built from real garments and practical for the setting.||From the office to the festival field.]]</p>
-          <p class="m-hide">Real photos of these looks are rare, so here Peppi also draws on its own library of outfit photos made with AI, each one full length and always marked as made with AI. Couture members get photos made just for them. The library will grow to more styles. <a href="#expressive">See some below.</a></p>
+          <p class="m-hide">For looks that real photos rarely show, Peppi uses its own library of outfit photos made with AI, and the library will grow to more styles. <a href="#expressive">See some below.</a></p>
         </div>
         <!-- The departure board (site.js, initBoard; Motion): the 40 occasions below, as departures whose
              letters flip; the category buttons filter it. Shown only with a script, which then hides the lists. -->
@@ -217,7 +269,7 @@
         <div class="section-head">
           <span class="eyebrow">Alternative &amp; Expressive · Made with AI</span>
           <h2 id="expressive-title">Dressed for the <em>extraordinary.</em></h2>
-          <p>[[Real photos of these looks are rare, so Peppi draws them. Every photo here comes from Peppi's AI library: full-length looks for each Alternative &amp; Expressive style, on people of every age. In the app each one is marked "Photo created with AI", and Couture members get photos made just for their outfit.||Real photos are rare, so Peppi draws them with AI.]]</p>
+          <p>[[Real photos of these looks are rare, so Peppi draws them. Every photo here comes from Peppi's AI library: full-length looks for each Alternative &amp; Expressive style, on people of all ages. In the app each one is marked "Photo created with AI", and Couture members get photos made for their own outfit.||Real photos are rare, so Peppi draws them with AI.]]</p>
         </div>
         <script type="application/json" id="ai-data">[{"captions": ["Faux-fur vest over a scarf-draped top, loose linen trousers, worn leather boots.", "A velvet cape, black waistcoat and lace jabot, slim trousers, polished boots.", "Black tactical jacket with glowing cuffs, cargo trousers, a visor, combat boots.", "A long tweed coat, buckled waistcoat, top hat with goggles, lace-up boots.", "A laced leather bodice, green hooded cloak, belt pouch, sturdy boots.", "Studded leather jacket, tartan trousers, a mohawk, combat boots.", "A folded sculptural headpiece, asymmetric black and red layers, chunky boots."]}, {"captions": ["Fringed suede jacket, a desert scarf, utility belt, dusty cargo trousers, goggles.", "Black velvet jacket, lace blouse, a long teal skirt, heeled boots.", "Hooded techwear jacket with light strips, strapped cargo trousers, chunky boots.", "A long leather coat, brocade corset vest, top hat with goggles, a pocket watch.", "A green hooded cloak over a leather jerkin, a walking staff, tall boots.", "Leather jacket with patches, a tartan mini skirt, ripped tights, combat boots.", "A quilted asymmetric jacket, a folded metallic mask, wide purple trousers."]}, {"captions": ["A layered fringed shawl, harness belt, suede trousers, goggles and boots.", "A brocade frock coat, black shirt, slim trousers, buckled boots.", "Reflective-trim techwear jacket, strapped trousers, glowing glasses, platform boots.", "Top hat, tweed coat, a leather waistcoat with a chain, high boots.", "A blue gown with leather bracers, a green hooded cloak, laced boots.", "Studded leather jacket, a worn tee, black jeans with chains, boots.", "A sculpted wire headpiece, layered black drapes with clear panels, platform boots."]}, {"captions": ["A long dark duster, a desert scarf, a layered vest, sturdy boots.", "A velvet coat, lace-up corset, long black skirt, platform boots.", "A black shell jacket with light trim, round goggles, cargo trousers, combat boots.", "A bowler with goggles, olive frock coat, leather vest, buttoned boots.", "A green hooded cloak, leather jerkin and bracers, a walking staff.", "A patched leather jacket, tartan trousers, spiked purple hair, combat boots.", "A wire-frame headpiece, a black cutaway jacket, voluminous cream trousers."]}, {"captions": ["Beige fringed tunic, olive utility vest, fur-trimmed shoulder wrap, tan keffiyeh.", "Dark green velvet coat with gold brocade lapels, forest green corset top.", "A black hooded utility jacket with glowing blue piping, black cargo trousers.", "A brown wool greatcoat, burgundy corset with brass gears, maroon trousers.", "A forest-green wool cloak, brown linen tunic, dark leather vest, brown bracers.", "Studded black leather biker jacket, graphic band tee.", "Black draped wool coat, grey layered tunic, black drop-crotch trousers."]}, {"captions": ["Fur-trimmed tan fringed poncho, faded denim vest, khaki cargo trousers.", "Black velvet cape, charcoal brocade coat, black ruffled jabot, black waistcoat.", "A black hooded jacket with glowing blue trim, black cargo trousers.", "A brown tweed frock coat, grey waistcoat, black trousers.", "A forest-green wool cloak, brown leather bodice, tan suede bag, dark brown trousers.", "A black leather biker jacket with studs, graphic tee, brown tartan trousers.", "Charcoal and mustard color-block sweater, cobalt and charcoal layered skirt."]}, {"captions": ["Shaggy tan fur cape, khaki utility vest, beige linen shirt, tan trousers.", "Black velvet cape, burgundy corset over cream blouse, burgundy maxi skirt.", "Black hooded jacket with blue piping, black utility vest, black cargo trousers.", "Brown top hat with goggles, brown wool coat, burgundy skirt, leather corset vest.", "A forest-green hooded cloak, brown embossed leather tunic, dark trousers.", "Black studded leather jacket, graphic band tee, red tartan mini skirt.", "Black wool coat with oversized sleeves, black leather wide-leg trousers."]}, {"captions": ["Tan fringed suede vest, silver halter top, patterned scarf.", "Black velvet frock coat, grey brocade waistcoat, cream ruffled jabot, black trousers.", "Black utility jacket with reflective trim, black cargo trousers.", "Black top hat with goggles, dark wool greatcoat, brown leather waistcoat.", "Forest green velvet cloak with fur trim, rust brocade bodice, brown skirt.", "Distressed black leather jacket with studded collar, plaid shirt, black ripped jeans.", "Black and cream blazer with metallic silver panels, pleated ivory midi skirt."]}]</script>
         <!-- Surprise me: a slot-machine strip of the seven AI looks, each with its occasion and description
@@ -265,8 +317,8 @@
       <div class="wrap moods-wrap">
         <div>
           <span class="eyebrow">The mood edit</span>
-          <h2>The style is what you wear. The mood is how it feels.</h2>
-          <p>[[Open Customize your look and pick one. Peppi follows it in all three outfits and in the photo.||Pick a mood. Peppi follows it.]]</p>
+          <h2>Pick a mood for your outfits.</h2>
+          <p>[[Open Customize your look and choose one. Peppi uses it in all three outfits and in the photos.||Peppi uses it in all three outfits.]]</p>
         </div>
         <ul class="moods" aria-label="Moods"><li>Confident</li><li>Relaxed</li><li>Creative</li><li>Minimal</li><li class="is-accent">Bold</li><li>Playful</li><li>Romantic</li><li>Elegant</li><li>Sexy <small>18+</small></li></ul>
       </div>
