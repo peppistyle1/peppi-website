@@ -13,6 +13,6 @@ sent from Peppi <support@peppi.style>:
 
 Both use table layout and inline styles for email apps, Georgia and Helvetica
 (email apps don't load the website's fonts), and two images served by the site:
-`src/assets/img/email/peppi-brand.gif` (the P logo and Peppi with the hanger swinging, 20 frames at 90 ms on one palette, the first frame hanging straight for email apps that don't animate; `peppi-brand.png` is its still version) and
+`src/assets/img/email/peppi-brand-v2.gif` (the P logo and Peppi, the name 6 px lower so its top meets the logo's (the owner, 2026-12-31), with the hanger swinging, 20 frames at 90 ms on one palette, the first frame hanging straight for email apps that don't animate; `peppi-brand.png` is its still version) and
 `peppi-signoff.png` ("Your friends at Peppi" in Courgette), both rendered at 3x
 on the card's ivory so they stay right in dark mode.
