@@ -71,7 +71,8 @@
       </div>
       {{signup:footer}}
       <div class="footer-base">
-        <span>© {{year}} Peppi</span>
+        <!-- The year is written at build time; site.js sets it to the visitor's current year, so it changes on 1 January without a rebuild. -->
+        <span>© <span data-year>{{year}}</span> Peppi</span>
         <span>Coming soon to Google Play · iPhone soon after</span>
       </div>
       {{credits}}
