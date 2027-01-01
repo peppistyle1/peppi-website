@@ -1037,7 +1037,14 @@
     });
   }
 
+  // The footer's copyright year follows the calendar, with no rebuild needed.
+  function initYear() {
+    const y = String(new Date().getFullYear());
+    document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = y; });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initYear();
     initSignup();
     initHeader();
     initTheme();
